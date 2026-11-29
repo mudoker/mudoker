@@ -2,12 +2,12 @@
   "login": "mudoker",
   "contributionsCollection": {
     "restrictedContributionsCount": 1570,
-    "totalCommitContributions": 962,
+    "totalCommitContributions": 988,
     "totalPullRequestContributions": 11,
     "totalPullRequestReviewContributions": 2,
-    "totalRepositoryContributions": 12,
+    "totalRepositoryContributions": 13,
     "contributionCalendar": {
-      "totalContributions": 2557,
+      "totalContributions": 2584,
       "weeks": [
         {
           "contributionDays": [
@@ -2041,7 +2041,7 @@
           "contributionDays": [
             {
               "date": "2026-11-29",
-              "contributionCount": 3,
+              "contributionCount": 30,
               "weekday": 0
             }
           ]
@@ -2480,7 +2480,7 @@
         "languages": {
           "edges": [
             {
-              "size": 90949,
+              "size": 94438,
               "node": {
                 "name": "Lua",
                 "color": "#000080"
@@ -2520,6 +2520,49 @@
               "node": {
                 "name": "Shell",
                 "color": "#89e051"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "that-explains-it",
+        "isPrivate": false,
+        "languages": {
+          "edges": [
+            {
+              "size": 1148679,
+              "node": {
+                "name": "TypeScript",
+                "color": "#3178c6"
+              }
+            },
+            {
+              "size": 123776,
+              "node": {
+                "name": "JavaScript",
+                "color": "#f1e05a"
+              }
+            },
+            {
+              "size": 16944,
+              "node": {
+                "name": "CSS",
+                "color": "#663399"
+              }
+            },
+            {
+              "size": 7345,
+              "node": {
+                "name": "Shell",
+                "color": "#89e051"
+              }
+            },
+            {
+              "size": 6297,
+              "node": {
+                "name": "HTML",
+                "color": "#e34c26"
               }
             }
           ]
