@@ -109,8 +109,8 @@
     <g transform="translate(14, 52)">
       <rect width="416" height="10" rx="3" fill="#E2E8F0" fill-opacity="0.3"/>
       
-    <rect x="0" y="0" width="253.8" height="10" rx="3" fill="#0284C7"/>
-    <rect x="255.8" y="0" width="158.2" height="10" rx="3" fill="#059669"/>
+    <rect x="0" y="0" width="249.6" height="10" rx="3" fill="#0284C7"/>
+    <rect x="251.6" y="0" width="162.4" height="10" rx="3" fill="#059669"/>
     <rect x="416.0" y="0" width="0.0" height="10" rx="3" fill="#7C3AED"/>
     
     </g>
@@ -121,12 +121,12 @@
     <g transform="translate(0, 0)">
       <circle cx="4" cy="4" r="3.5" fill="#0284C7"/>
       <text x="12" y="7" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">Private Systems</text>
-      <text x="12" y="21" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#475569">1,570 (61%)</text>
+      <text x="12" y="21" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#475569">1,570 (60%)</text>
     </g>
     <g transform="translate(145, 0)">
       <circle cx="4" cy="4" r="3.5" fill="#059669"/>
       <text x="12" y="7" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">Open Source</text>
-      <text x="12" y="21" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#475569">1,004 (39%)</text>
+      <text x="12" y="21" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#475569">1,041 (40%)</text>
     </g>
     <g transform="translate(285, 0)">
       <circle cx="4" cy="4" r="3.5" fill="#7C3AED"/>
@@ -139,7 +139,7 @@
     <!-- Engineering Chips with Safe Clamped Bounds -->
     <g transform="translate(14, 116)">
       <rect x="0" y="0" width="136" height="22" rx="4" fill="rgba(241, 245, 249, 0.8)" stroke="#CBD5E1" stroke-width="1"/>
-      <text x="68" y="14" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="600" fill="#475569">61% PRODUCTION FOCUS</text>
+      <text x="68" y="14" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="600" fill="#475569">60% PRODUCTION FOCUS</text>
 
       <rect x="144" y="0" width="136" height="22" rx="4" fill="rgba(241, 245, 249, 0.8)" stroke="#CBD5E1" stroke-width="1"/>
       <text x="212" y="14" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="600" fill="#475569">46 MONITORED SYSTEMS</text>
