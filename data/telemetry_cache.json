@@ -1,13 +1,13 @@
 {
   "login": "mudoker",
   "contributionsCollection": {
-    "restrictedContributionsCount": 1570,
-    "totalCommitContributions": 1135,
-    "totalPullRequestContributions": 6,
-    "totalPullRequestReviewContributions": 2,
+    "restrictedContributionsCount": 1513,
+    "totalCommitContributions": 1149,
+    "totalPullRequestContributions": 3,
+    "totalPullRequestReviewContributions": 1,
     "totalRepositoryContributions": 12,
     "contributionCalendar": {
-      "totalContributions": 2725,
+      "totalContributions": 2678,
       "weeks": [
         {
           "contributionDays": [
@@ -2043,6 +2043,11 @@
               "date": "2026-12-06",
               "contributionCount": 22,
               "weekday": 0
+            },
+            {
+              "date": "2026-12-07",
+              "contributionCount": 17,
+              "weekday": 1
             }
           ]
         }
@@ -2531,7 +2536,7 @@
         "languages": {
           "edges": [
             {
-              "size": 1928487,
+              "size": 2158834,
               "node": {
                 "name": "TypeScript",
                 "color": "#3178c6"
@@ -2545,7 +2550,7 @@
               }
             },
             {
-              "size": 16944,
+              "size": 16943,
               "node": {
                 "name": "CSS",
                 "color": "#663399"
