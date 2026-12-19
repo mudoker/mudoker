@@ -1,157 +1,157 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 232" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 246" width="100%" height="100%">
   <defs>
     <radialGradient id="streak_glow_light" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#059669" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#059669" stop-opacity="0.0"/>
+      <stop offset="0%" stop-color="#9a7e4f" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#9a7e4f" stop-opacity="0.0"/>
     </radialGradient>
   </defs>
 
-  <rect width="958" height="230" x="1" y="1" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect width="958" height="244" x="1" y="1" rx="14" fill="#faf9f6" stroke="#dcd8ce" stroke-opacity="1" stroke-width="1.2"/>
 
   <!-- Outer Header -->
-  <text x="24" y="25" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="600" fill="#0284C7" letter-spacing="1">LIVE ACTIVITY &amp; CONSISTENCY</text>
-  <text x="240" y="25" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#475569">// STREAK RECORDS &amp; WEEKLY RHYTHM</text>
+  <text x="24" y="26" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#9a7e4f" letter-spacing="1">LIVE ACTIVITY &amp; CONSISTENCY</text>
+  <text x="248" y="26" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#84837e">// STREAK RECORDS &amp; WEEKLY RHYTHM</text>
 
-  <circle cx="934" cy="21" r="3.5" fill="#059669"/>
-  <text x="924" y="24" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#059669">SYNCED DEC 19, 2026</text>
+  <circle cx="934" cy="22" r="3.5" fill="#9a7e4f"/>
+  <text x="924" y="25.5" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="600" fill="#9a7e4f">SYNCED DEC 19, 2026</text>
 
   <!-- Left Panel: Contribution Streaks & Records -->
-  <g transform="translate(24, 42)">
-    <rect width="450" height="170" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+  <g transform="translate(24, 44)">
+    <rect width="450" height="184" rx="8" fill="#ffffff" stroke="#e6e2d8" stroke-opacity="1" stroke-width="1"/>
 
-    <text x="18" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12" font-weight="700" fill="#0F172A">Contribution Streaks &amp; Records</text>
-    <text x="18" y="35" font-family="'JetBrains Mono', monospace" font-size="8" fill="#475569">ROLLING 12-MONTH MILESTONES // LIVE CALENDAR</text>
+    <text x="18" y="23" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12.5" font-weight="700" fill="#141413">Contribution Streaks &amp; Records</text>
+    <text x="18" y="38" font-family="'JetBrains Mono', monospace" font-size="9" fill="#57554f">ROLLING 12-MONTH MILESTONES // LIVE CALENDAR</text>
 
     <!-- Status Pill (Record Progress — no duplication with ring text) -->
-    <g transform="translate(316, 12)">
-      <rect width="118" height="20" rx="4" fill="rgba(241, 245, 249, 0.8)" stroke="#CBD5E1" stroke-width="1"/>
-      <circle cx="11" cy="10" r="2.5" fill="#059669"/>
-      <text x="20" y="13.5" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="600" fill="#0F172A">76% OF RECORD</text>
+    <g transform="translate(306, 12)">
+      <rect width="128" height="22" rx="4" fill="#f3f1ec" stroke="#d6d1c4" stroke-opacity="1" stroke-width="1"/>
+      <circle cx="11" cy="11" r="2.6" fill="#9a7e4f"/>
+      <text x="20" y="14.5" font-family="'JetBrains Mono', monospace" font-size="8.8" font-weight="600" fill="#141413">76% OF RECORD</text>
     </g>
 
     <!-- Circular Streak Progress Ring -->
-    <circle cx="78" cy="104" r="46" fill="url(#streak_glow_light)"/>
-    <circle cx="78" cy="104" r="44" fill="none" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 4" stroke-opacity="0.7"/>
-    <circle cx="78" cy="104" r="36" fill="none" stroke="#E2E8F0" stroke-width="6" stroke-opacity="0.95"/>
-    <circle cx="78" cy="104" r="36" fill="none" stroke="#059669" stroke-width="6" stroke-linecap="round" stroke-dasharray="226.19" stroke-dashoffset="54.60" transform="rotate(-90 78 104)"/>
-    <text x="78" y="106" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="20" font-weight="800" fill="#0F172A">22d</text>
-    <text x="78" y="119" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7.5" font-weight="600" fill="#059669" letter-spacing="0.8">STREAK</text>
+    <circle cx="76" cy="112" r="47" fill="url(#streak_glow_light)"/>
+    <circle cx="76" cy="112" r="45" fill="none" stroke="#d6d1c4" stroke-opacity="1" stroke-width="0.9" stroke-dasharray="3 4"/>
+    <circle cx="76" cy="112" r="37" fill="none" stroke="#e8e5dc" stroke-width="6"/>
+    <circle cx="76" cy="112" r="37" fill="none" stroke="#9a7e4f" stroke-width="6" stroke-linecap="round" stroke-dasharray="232.48" stroke-dashoffset="56.12" transform="rotate(-90 76 112)"/>
+    <text x="76" y="114" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="21" font-weight="800" fill="#141413">22d</text>
+    <text x="76" y="129" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.8" font-weight="600" fill="#9a7e4f" letter-spacing="0.8">STREAK</text>
 
     <!-- 2x2 Live Milestone Grid -->
-    <g transform="translate(144, 54)">
-      <rect width="138" height="48" rx="5" fill="rgba(241, 245, 249, 0.85)" stroke="#CBD5E1" stroke-width="0.9"/>
-      <text x="10" y="14" font-family="'JetBrains Mono', monospace" font-size="7.2" font-weight="600" fill="#94A3B8" letter-spacing="0.4">BEST STREAK</text>
-      <text x="10" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="15" font-weight="800" fill="#0284C7">29 days</text>
-      <text x="10" y="42.5" font-family="'JetBrains Mono', monospace" font-size="7" fill="#475569">12-MONTH RECORD</text>
+    <g transform="translate(140, 56)">
+      <rect width="140" height="52" rx="5" fill="#f3f1ec" stroke="#d6d1c4" stroke-opacity="1" stroke-width="0.9"/>
+      <text x="10" y="15" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="600" fill="#57554f" letter-spacing="0.3">BEST STREAK</text>
+      <text x="10" y="33" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="15.5" font-weight="800" fill="#9a7e4f">29 days</text>
+      <text x="10" y="46" font-family="'JetBrains Mono', monospace" font-size="8.3" fill="#84837e">12-MONTH RECORD</text>
     </g>
 
-    <g transform="translate(294, 54)">
-      <rect width="138" height="48" rx="5" fill="rgba(241, 245, 249, 0.85)" stroke="#CBD5E1" stroke-width="0.9"/>
-      <text x="10" y="14" font-family="'JetBrains Mono', monospace" font-size="7.2" font-weight="600" fill="#94A3B8" letter-spacing="0.4">ACTIVE DAYS</text>
-      <text x="10" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="15" font-weight="800" fill="#059669">202 / 371</text>
-      <text x="10" y="42.5" font-family="'JetBrains Mono', monospace" font-size="7" fill="#475569">54% OF YEAR</text>
+    <g transform="translate(292, 56)">
+      <rect width="140" height="52" rx="5" fill="#f3f1ec" stroke="#d6d1c4" stroke-opacity="1" stroke-width="0.9"/>
+      <text x="10" y="15" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="600" fill="#57554f" letter-spacing="0.3">ACTIVE DAYS</text>
+      <text x="10" y="33" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="15.5" font-weight="800" fill="#141413">201 / 371</text>
+      <text x="10" y="46" font-family="'JetBrains Mono', monospace" font-size="8.3" fill="#84837e">54% OF YEAR</text>
     </g>
 
-    <g transform="translate(144, 108)">
-      <rect width="138" height="48" rx="5" fill="rgba(241, 245, 249, 0.85)" stroke="#CBD5E1" stroke-width="0.9"/>
-      <text x="10" y="14" font-family="'JetBrains Mono', monospace" font-size="7.2" font-weight="600" fill="#94A3B8" letter-spacing="0.4">SINGLE-DAY PEAK</text>
-      <text x="10" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="15" font-weight="800" fill="#7C3AED">93</text>
-      <text x="10" y="42.5" font-family="'JetBrains Mono', monospace" font-size="7" fill="#475569">RECORD ON DEC 16</text>
+    <g transform="translate(140, 116)">
+      <rect width="140" height="52" rx="5" fill="#f3f1ec" stroke="#d6d1c4" stroke-opacity="1" stroke-width="0.9"/>
+      <text x="10" y="15" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="600" fill="#57554f" letter-spacing="0.3">SINGLE-DAY PEAK</text>
+      <text x="10" y="33" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="15.5" font-weight="800" fill="#c25747">93</text>
+      <text x="10" y="46" font-family="'JetBrains Mono', monospace" font-size="8.3" fill="#84837e">RECORD ON DEC 16</text>
     </g>
 
-    <g transform="translate(294, 108)">
-      <rect width="138" height="48" rx="5" fill="rgba(241, 245, 249, 0.85)" stroke="#CBD5E1" stroke-width="0.9"/>
-      <text x="10" y="14" font-family="'JetBrains Mono', monospace" font-size="7.2" font-weight="600" fill="#94A3B8" letter-spacing="0.4">BEST WEEK</text>
-      <text x="10" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="15" font-weight="800" fill="#0F172A">196</text>
-      <text x="10" y="42.5" font-family="'JetBrains Mono', monospace" font-size="7" fill="#475569">WEEK OF MAY 31</text>
+    <g transform="translate(292, 116)">
+      <rect width="140" height="52" rx="5" fill="#f3f1ec" stroke="#d6d1c4" stroke-opacity="1" stroke-width="0.9"/>
+      <text x="10" y="15" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="600" fill="#57554f" letter-spacing="0.3">BEST WEEK</text>
+      <text x="10" y="33" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="15.5" font-weight="800" fill="#6e6d68">196</text>
+      <text x="10" y="46" font-family="'JetBrains Mono', monospace" font-size="8.3" fill="#84837e">WEEK OF MAY 31</text>
     </g>
   </g>
 
   <!-- Right Panel: Weekly Rhythm & Depth (7-Axis Radar + Session Depth Meters) -->
-  <g transform="translate(492, 42)">
-    <rect width="444" height="170" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+  <g transform="translate(492, 44)">
+    <rect width="444" height="184" rx="8" fill="#ffffff" stroke="#e6e2d8" stroke-opacity="1" stroke-width="1"/>
 
-    <text x="18" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12" font-weight="700" fill="#0F172A">Weekly Rhythm &amp; Depth</text>
-    <text x="18" y="35" font-family="'JetBrains Mono', monospace" font-size="8" fill="#475569">7-DAY CODING SIGNATURE // SESSION INTENSITY</text>
+    <text x="18" y="23" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12.5" font-weight="700" fill="#141413">Weekly Rhythm &amp; Depth</text>
+    <text x="18" y="38" font-family="'JetBrains Mono', monospace" font-size="9" fill="#57554f">7-DAY CODING SIGNATURE // SESSION INTENSITY</text>
 
     <!-- Peak Day Pill -->
-    <g transform="translate(302, 12)">
-      <rect width="126" height="20" rx="4" fill="rgba(241, 245, 249, 0.8)" stroke="#CBD5E1" stroke-width="1"/>
-      <circle cx="12" cy="10" r="2.5" fill="#0284C7"/>
-      <text x="21" y="13.5" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="600" fill="#0F172A">PEAK WED &#183; 20%</text>
+    <g transform="translate(296, 12)">
+      <rect width="132" height="22" rx="4" fill="#f3f1ec" stroke="#d6d1c4" stroke-opacity="1" stroke-width="1"/>
+      <circle cx="11" cy="11" r="2.6" fill="#c25747"/>
+      <text x="20" y="14.5" font-family="'JetBrains Mono', monospace" font-size="8.8" font-weight="600" fill="#141413">PEAK WED &#183; 20%</text>
     </g>
 
     <!-- Left Sub-Column: 7-Axis Heptagonal Radar Chart -->
-    <polygon points="92.0,91.5 101.8,96.2 104.2,106.8 97.4,115.3 86.6,115.3 79.8,106.8 82.2,96.2" fill="none" stroke="#E2E8F0" stroke-width="0.9"/>
-<polygon points="92.0,78.9 111.6,88.4 116.5,109.6 102.9,126.6 81.1,126.6 67.5,109.6 72.4,88.4" fill="none" stroke="#E2E8F0" stroke-width="0.9"/>
-<polygon points="92.0,66.0 121.7,80.3 129.0,112.5 108.5,138.2 75.5,138.2 55.0,112.5 62.3,80.3" fill="none" stroke="#E2E8F0" stroke-width="0.9"/>
+    <polygon points="90.0,101.8 99.5,106.4 101.9,116.7 95.3,125.0 84.7,125.0 78.1,116.7 80.5,106.4" fill="none" stroke="#e8e5dc" stroke-opacity="1" stroke-width="0.9"/>
+<polygon points="90.0,89.6 109.1,98.8 113.8,119.4 100.6,136.0 79.4,136.0 66.2,119.4 70.9,98.8" fill="none" stroke="#e8e5dc" stroke-opacity="1" stroke-width="0.9"/>
+<polygon points="90.0,77.0 118.9,90.9 126.1,122.2 106.1,147.3 73.9,147.3 53.9,122.2 61.1,90.9" fill="none" stroke="#e8e5dc" stroke-opacity="1" stroke-width="0.9"/>
 
-    <line x1="92" y1="104" x2="92.0" y2="66.0" stroke="#E2E8F0" stroke-width="0.8"/>
-<line x1="92" y1="104" x2="121.7" y2="80.3" stroke="#E2E8F0" stroke-width="0.8"/>
-<line x1="92" y1="104" x2="129.0" y2="112.5" stroke="#E2E8F0" stroke-width="0.8"/>
-<line x1="92" y1="104" x2="108.5" y2="138.2" stroke="#E2E8F0" stroke-width="0.8"/>
-<line x1="92" y1="104" x2="75.5" y2="138.2" stroke="#E2E8F0" stroke-width="0.8"/>
-<line x1="92" y1="104" x2="55.0" y2="112.5" stroke="#E2E8F0" stroke-width="0.8"/>
-<line x1="92" y1="104" x2="62.3" y2="80.3" stroke="#E2E8F0" stroke-width="0.8"/>
+    <line x1="90" y1="114" x2="90.0" y2="77.0" stroke="#e8e5dc" stroke-opacity="1" stroke-width="0.8"/>
+<line x1="90" y1="114" x2="118.9" y2="90.9" stroke="#e8e5dc" stroke-opacity="1" stroke-width="0.8"/>
+<line x1="90" y1="114" x2="126.1" y2="122.2" stroke="#e8e5dc" stroke-opacity="1" stroke-width="0.8"/>
+<line x1="90" y1="114" x2="106.1" y2="147.3" stroke="#e8e5dc" stroke-opacity="1" stroke-width="0.8"/>
+<line x1="90" y1="114" x2="73.9" y2="147.3" stroke="#e8e5dc" stroke-opacity="1" stroke-width="0.8"/>
+<line x1="90" y1="114" x2="53.9" y2="122.2" stroke="#e8e5dc" stroke-opacity="1" stroke-width="0.8"/>
+<line x1="90" y1="114" x2="61.1" y2="90.9" stroke="#e8e5dc" stroke-opacity="1" stroke-width="0.8"/>
 
-    <polygon points="92.0,88.6 109.0,90.4 129.0,112.5 101.1,122.9 79.5,130.0 58.9,111.5 70.6,87.0" fill="#0284C7" fill-opacity="0.18" stroke="#0284C7" stroke-width="1.8" stroke-linejoin="round"/>
-    <circle cx="92.0" cy="88.6" r="2.5" fill="#059669"/>
-<circle cx="109.0" cy="90.4" r="2.5" fill="#059669"/>
-<circle cx="129.0" cy="112.5" r="6" fill="none" stroke="#0284C7" stroke-width="1.1" stroke-opacity="0.65"/>
-<circle cx="129.0" cy="112.5" r="3.5" fill="#0284C7"/>
-<circle cx="101.1" cy="122.9" r="2.5" fill="#059669"/>
-<circle cx="79.5" cy="130.0" r="2.5" fill="#059669"/>
-<circle cx="58.9" cy="111.5" r="2.5" fill="#059669"/>
-<circle cx="70.6" cy="87.0" r="2.5" fill="#059669"/>
+    <polygon points="90.0,99.1 106.7,100.7 126.1,122.2 98.9,132.4 77.8,139.3 57.8,121.4 69.2,97.4" fill="#9a7e4f" fill-opacity="0.16" stroke="#9a7e4f" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="90.0" cy="99.1" r="2.5" fill="#9a7e4f"/>
+<circle cx="106.7" cy="100.7" r="2.5" fill="#9a7e4f"/>
+<circle cx="126.1" cy="122.2" r="6" fill="none" stroke="#c25747" stroke-width="1.1" stroke-opacity="0.7"/>
+<circle cx="126.1" cy="122.2" r="3.5" fill="#c25747"/>
+<circle cx="98.9" cy="132.4" r="2.5" fill="#9a7e4f"/>
+<circle cx="77.8" cy="139.3" r="2.5" fill="#9a7e4f"/>
+<circle cx="57.8" cy="121.4" r="2.5" fill="#9a7e4f"/>
+<circle cx="69.2" cy="97.4" r="2.5" fill="#9a7e4f"/>
 
-    <text x="92.0" y="53.5" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7.2" font-weight="700" fill="#475569">MON</text>
-<text x="133.4" y="73.5" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7.2" font-weight="700" fill="#475569">TUE</text>
-<text x="143.7" y="118.3" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7.2" font-weight="700" fill="#0284C7">WED</text>
-<text x="115.0" y="154.3" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7.2" font-weight="700" fill="#475569">THU</text>
-<text x="69.0" y="154.3" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7.2" font-weight="700" fill="#475569">FRI</text>
-<text x="40.3" y="118.3" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7.2" font-weight="700" fill="#475569">SAT</text>
-<text x="50.6" y="73.5" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7.2" font-weight="700" fill="#475569">SUN</text>
+    <text x="90.0" y="65.0" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="700" fill="#57554f">MON</text>
+<text x="130.7" y="84.6" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="700" fill="#57554f">TUE</text>
+<text x="140.7" y="128.6" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="700" fill="#c25747">WED</text>
+<text x="112.6" y="163.9" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="700" fill="#57554f">THU</text>
+<text x="67.4" y="163.9" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="700" fill="#57554f">FRI</text>
+<text x="39.3" y="128.6" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="700" fill="#57554f">SAT</text>
+<text x="49.3" y="84.6" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="700" fill="#57554f">SUN</text>
 
 
     <!-- Subtle Vertical Separator -->
-    <line x1="168" y1="50" x2="168" y2="156" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.7"/>
+    <line x1="168" y1="54" x2="168" y2="172" stroke="#e8e5dc" stroke-opacity="1" stroke-width="1" stroke-dasharray="3 3"/>
 
     <!-- Right Sub-Column: Session Depth Horizontal Meters -->
-    <text x="184" y="54" font-family="'JetBrains Mono', monospace" font-size="7.2" font-weight="600" fill="#94A3B8" letter-spacing="0.4">SESSION DEPTH</text>
-    <text x="426" y="54" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="7" font-weight="500" fill="#94A3B8">BY ACTIVE DAY</text>
+    <text x="180" y="58" font-family="'JetBrains Mono', monospace" font-size="8.4" font-weight="600" fill="#57554f" letter-spacing="0.3">SESSION DEPTH</text>
+    <text x="428" y="58" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.2" font-weight="500" fill="#84837e">BY ACTIVE DAY</text>
     
-    <circle cx="187" cy="66.25" r="2.5" fill="#3B82F6"/>
-    <text x="194" y="69.1" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="8.2" font-weight="600" fill="#0F172A">Light</text>
-    <text x="232" y="69.0" font-family="'JetBrains Mono', monospace" font-size="7" fill="#94A3B8">1-4</text>
-    <rect x="266" y="63" width="102" height="6.5" rx="3" fill="#E2E8F0" fill-opacity="0.55"/>
-    <rect x="266" y="63" width="37.7" height="6.5" rx="3" fill="#3B82F6"/>
-    <text x="426" y="69.0" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="7.6" font-weight="600" fill="#475569">75d &#183; 37%</text>
-    <circle cx="187" cy="82.25" r="2.5" fill="#0284C7"/>
-    <text x="194" y="85.1" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="8.2" font-weight="600" fill="#0F172A">Steady</text>
-    <text x="232" y="85.0" font-family="'JetBrains Mono', monospace" font-size="7" fill="#94A3B8">5-14</text>
-    <rect x="266" y="79" width="102" height="6.5" rx="3" fill="#E2E8F0" fill-opacity="0.55"/>
-    <rect x="266" y="79" width="26.5" height="6.5" rx="3" fill="#0284C7"/>
-    <text x="426" y="85.0" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="7.6" font-weight="600" fill="#475569">53d &#183; 26%</text>
-    <circle cx="187" cy="98.25" r="2.5" fill="#059669"/>
-    <text x="194" y="101.1" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="8.2" font-weight="600" fill="#0F172A">Deep</text>
-    <text x="232" y="101.0" font-family="'JetBrains Mono', monospace" font-size="7" fill="#94A3B8">15-29</text>
-    <rect x="266" y="95" width="102" height="6.5" rx="3" fill="#E2E8F0" fill-opacity="0.55"/>
-    <rect x="266" y="95" width="25.5" height="6.5" rx="3" fill="#059669"/>
-    <text x="426" y="101.0" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="7.6" font-weight="600" fill="#475569">51d &#183; 25%</text>
-    <circle cx="187" cy="114.25" r="2.5" fill="#7C3AED"/>
-    <text x="194" y="117.1" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="8.2" font-weight="600" fill="#0F172A">Surge</text>
-    <text x="232" y="117.0" font-family="'JetBrains Mono', monospace" font-size="7" fill="#94A3B8">30+</text>
-    <rect x="266" y="111" width="102" height="6.5" rx="3" fill="#E2E8F0" fill-opacity="0.55"/>
-    <rect x="266" y="111" width="12.2" height="6.5" rx="3" fill="#7C3AED"/>
-    <text x="426" y="117.0" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="7.6" font-weight="600" fill="#475569">23d &#183; 12%</text>
+    <circle cx="183" cy="72.50" r="2.6" fill="#a8a69e"/>
+    <text x="191" y="75.8" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="9.5" font-weight="600" fill="#141413">Light</text>
+    <text x="236" y="75.6" font-family="'JetBrains Mono', monospace" font-size="8.2" fill="#84837e">1-4</text>
+    <rect x="276" y="69" width="86" height="7" rx="3.5" fill="#e8e5dc"/>
+    <rect x="276" y="69" width="31.8" height="7" rx="3.5" fill="#a8a69e"/>
+    <text x="428" y="75.6" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.8" font-weight="600" fill="#57554f">74d &#183; 37%</text>
+    <circle cx="183" cy="90.50" r="2.6" fill="#7c6848"/>
+    <text x="191" y="93.8" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="9.5" font-weight="600" fill="#141413">Steady</text>
+    <text x="236" y="93.6" font-family="'JetBrains Mono', monospace" font-size="8.2" fill="#84837e">5-14</text>
+    <rect x="276" y="87" width="86" height="7" rx="3.5" fill="#e8e5dc"/>
+    <rect x="276" y="87" width="22.4" height="7" rx="3.5" fill="#7c6848"/>
+    <text x="428" y="93.6" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.8" font-weight="600" fill="#57554f">53d &#183; 26%</text>
+    <circle cx="183" cy="108.50" r="2.6" fill="#9a7e4f"/>
+    <text x="191" y="111.8" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="9.5" font-weight="600" fill="#141413">Deep</text>
+    <text x="236" y="111.6" font-family="'JetBrains Mono', monospace" font-size="8.2" fill="#84837e">15-29</text>
+    <rect x="276" y="105" width="86" height="7" rx="3.5" fill="#e8e5dc"/>
+    <rect x="276" y="105" width="21.5" height="7" rx="3.5" fill="#9a7e4f"/>
+    <text x="428" y="111.6" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.8" font-weight="600" fill="#57554f">51d &#183; 25%</text>
+    <circle cx="183" cy="126.50" r="2.6" fill="#c25747"/>
+    <text x="191" y="129.8" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="9.5" font-weight="600" fill="#141413">Surge</text>
+    <text x="236" y="129.6" font-family="'JetBrains Mono', monospace" font-size="8.2" fill="#84837e">30+</text>
+    <rect x="276" y="123" width="86" height="7" rx="3.5" fill="#e8e5dc"/>
+    <rect x="276" y="123" width="10.3" height="7" rx="3.5" fill="#c25747"/>
+    <text x="428" y="129.6" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.8" font-weight="600" fill="#57554f">23d &#183; 12%</text>
 
     <!-- Bottom 2 Symmetric Chips -->
-    <g transform="translate(184, 136)">
-      <rect x="0" y="0" width="117" height="22" rx="4" fill="rgba(241, 245, 249, 0.8)" stroke="#CBD5E1" stroke-width="1"/>
-      <text x="58.5" y="14.2" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7.5" font-weight="600" fill="#475569">WEEKDAYS &#183; 67%</text>
+    <g transform="translate(180, 148)">
+      <rect x="0" y="0" width="120" height="24" rx="4" fill="#f3f1ec" stroke="#d6d1c4" stroke-opacity="1" stroke-width="1"/>
+      <text x="60" y="15.5" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.6" font-weight="600" fill="#57554f">WEEKDAYS &#183; 67%</text>
 
-      <rect x="125" y="0" width="117" height="22" rx="4" fill="rgba(241, 245, 249, 0.8)" stroke="#CBD5E1" stroke-width="1"/>
-      <text x="183.5" y="14.2" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7.5" font-weight="600" fill="#475569">ACTIVE WKS &#183; 47/53</text>
+      <rect x="128" y="0" width="120" height="24" rx="4" fill="#f3f1ec" stroke="#d6d1c4" stroke-opacity="1" stroke-width="1"/>
+      <text x="188" y="15.5" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.6" font-weight="600" fill="#57554f">ACTIVE WKS &#183; 47/53</text>
     </g>
   </g>
 </svg>
