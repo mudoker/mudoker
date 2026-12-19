@@ -1295,12 +1295,100 @@ def generate_telemetry(metrics, is_dark=True):
     return svg
 
 
+# =========================================================================
+# 4. CLICKABLE DARK/LIGHT BADGE BUTTONS (CONTACT & TOP BAR)
+# =========================================================================
+
+def _build_split_badge_svg(icon_key, label, value, accent_dark, accent_light, left_w, right_w, is_dark=True):
+    total_w = left_w + right_w
+    h = 34
+    rx = 7
+    clip_id = f"clip_{icon_key}_{'dark' if is_dark else 'light'}"
+    bg_right = "#111827" if is_dark else "#FFFFFF"
+    bg_left = "#1E293B" if is_dark else "#F1F5F9"
+    border = "#334155" if is_dark else "#CBD5E1"
+    label_color = "#F1F5F9" if is_dark else "#0F172A"
+    value_color = "#94A3B8" if is_dark else "#475569"
+    accent = accent_dark if is_dark else accent_light
+    inner = ICONS[icon_key]
+
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total_w} {h}" width="{total_w}" height="{h}">
+  <defs>
+    <clipPath id="{clip_id}">
+      <rect x="0.75" y="0.75" width="{total_w - 1.5}" height="{h - 1.5}" rx="{rx}"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#{clip_id})">
+    <rect x="0" y="0" width="{left_w}" height="{h}" fill="{bg_left}"/>
+    <rect x="{left_w}" y="0" width="{right_w}" height="{h}" fill="{bg_right}"/>
+    <line x1="{left_w}" y1="0" x2="{left_w}" y2="{h}" stroke="{border}" stroke-width="1"/>
+  </g>
+  <rect x="0.75" y="0.75" width="{total_w - 1.5}" height="{h - 1.5}" rx="{rx}" fill="none" stroke="{border}" stroke-width="1.2"/>
+  <g transform="translate(12, 10) scale(0.5833)" fill="none" stroke="{accent}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    {inner}
+  </g>
+  <text x="33" y="21.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="{label_color}">{label}</text>
+  <text x="{left_w + right_w / 2:.1f}" y="21" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="500" fill="{value_color}">{value}</text>
+</svg>'''
+    ET.fromstring(svg)
+    return svg
+
+def _build_pill_badge_svg(icon_key, label, accent_dark, accent_light, total_w, is_dark=True):
+    h = 30
+    rx = 6
+    bg = "#111827" if is_dark else "#FFFFFF"
+    border = "#334155" if is_dark else "#CBD5E1"
+    label_color = "#F1F5F9" if is_dark else "#0F172A"
+    accent = accent_dark if is_dark else accent_light
+    inner = ICONS[icon_key]
+
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total_w} {h}" width="{total_w}" height="{h}">
+  <rect x="0.75" y="0.75" width="{total_w - 1.5}" height="{h - 1.5}" rx="{rx}" fill="{bg}" stroke="{border}" stroke-width="1.2"/>
+  <g transform="translate(12, 8) scale(0.5833)" fill="none" stroke="{accent}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    {inner}
+  </g>
+  <text x="33" y="19" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="{label_color}">{label}</text>
+</svg>'''
+    ET.fromstring(svg)
+    return svg
+
+def generate_badges(base_dir):
+    badges_dir = os.path.join(base_dir, "assets", "badges")
+    os.makedirs(badges_dir, exist_ok=True)
+
+    contact_specs = [
+        ("github", "github", "GitHub", "mudoker", "#38BDF8", "#0284C7", 92, 92),
+        ("linkedin", "linkedin", "LinkedIn", "/in/mudoker", "#60A5FA", "#2563EB", 100, 114),
+        ("email", "mail", "Email", "huuquoc7603@gmail.com", "#34D399", "#059669", 82, 186),
+    ]
+    pill_specs = [
+        ("github", "github", "GitHub", "#38BDF8", "#0284C7", 94),
+        ("linkedin", "linkedin", "LinkedIn", "#60A5FA", "#2563EB", 102),
+        ("email", "mail", "Email", "#34D399", "#059669", 84),
+    ]
+
+    for slug, icon_key, label, value, acc_d, acc_l, lw, rw in contact_specs:
+        for is_dark in (True, False):
+            theme = "dark" if is_dark else "light"
+            svg = _build_split_badge_svg(icon_key, label, value, acc_d, acc_l, lw, rw, is_dark)
+            with open(os.path.join(badges_dir, f"contact-{slug}-{theme}.svg"), "w") as f:
+                f.write(svg)
+
+    for slug, icon_key, label, acc_d, acc_l, tw in pill_specs:
+        for is_dark in (True, False):
+            theme = "dark" if is_dark else "light"
+            svg = _build_pill_badge_svg(icon_key, label, acc_d, acc_l, tw, is_dark)
+            with open(os.path.join(badges_dir, f"pill-{slug}-{theme}.svg"), "w") as f:
+                f.write(svg)
+
+
 # ==========================================
 # MAIN EXECUTION
 # ==========================================
 
 base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 generate_icons(base_dir)
+generate_badges(base_dir)
 
 # Fetch live real-time GitHub data
 live_raw = get_live_github_data(base_dir)
