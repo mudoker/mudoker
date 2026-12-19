@@ -30,11 +30,11 @@ def truncate_ellipsis(text, max_len=16):
 def generate_icons(base_dir):
     os.makedirs(f"{base_dir}/assets/icons", exist_ok=True)
     for name, inner in ICONS.items():
-        svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#84837e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <style>
-    path, circle, rect, line, polyline, polygon {{ stroke: #475569; }}
+    path, circle, rect, line, polyline, polygon {{ stroke: #57554f; }}
     @media (prefers-color-scheme: dark) {{
-      path, circle, rect, line, polyline, polygon {{ stroke: #94A3B8; }}
+      path, circle, rect, line, polyline, polygon {{ stroke: #d8c39e; }}
     }}
   </style>
   {inner}
@@ -672,27 +672,32 @@ all_vn_tx = ';'.join([f'{float(x)+11:.1f}' for x in vn_cx_kf])
 all_vn_ty = ';'.join([f'{float(y)-5:.1f}' for y in vn_cy_kf])
 
 def generate_hero_banner(is_dark=True):
-    bg_color = "#0B0F17" if is_dark else "#F8FAFC"
-    border_color = "#1E293B" if is_dark else "#E2E8F0"
-    grid_color = "#162032" if is_dark else "#E2E8F0"
-    text_primary = "#F1F5F9" if is_dark else "#0F172A"
-    text_secondary = "#94A3B8" if is_dark else "#475569"
-    text_muted = "#64748B" if is_dark else "#64748B"
-    accent_blue = "#38BDF8" if is_dark else "#0284C7"
-    accent_emerald = "#34D399" if is_dark else "#059669"
-    accent_red = "#EF4444" # Vibrant Red Beacon
-    dot_land_color = "#38BDF8" if is_dark else "#0284C7"
-    dot_grid_color = "#1E3A5F" if is_dark else "#93C5FD"
-    sphere_bg = "#090D14" if is_dark else "#F1F5F9"
-    badge_bg = "rgba(30, 41, 59, 0.7)" if is_dark else "rgba(241, 245, 249, 0.9)"
-    badge_border = "#334155" if is_dark else "#CBD5E1"
-    grid_stroke = "#1E293B" if is_dark else "#E2E8F0"
+    bg_color = "#000000" if is_dark else "#faf9f6"
+    border_color = "#ffffff" if is_dark else "#dcd8ce"
+    border_op = "0.14" if is_dark else "1"
+    divider_op = "0.10" if is_dark else "1"
+    grid_color = "#ffffff" if is_dark else "#e8e5dc"
+    grid_op = "0.045" if is_dark else "0.75"
+    grid_dot_op = "0.09" if is_dark else "0.9"
+    text_primary = "#f5f4f0" if is_dark else "#141413"
+    text_secondary = "#a8a69e" if is_dark else "#57554f"
+    text_muted = "#84837e"
+    accent_gold = "#d8c39e" if is_dark else "#9a7e4f"
+    accent_stone = "#a8a69e" if is_dark else "#6e6d68"
+    accent_bronze = "#8c7a5b" if is_dark else "#7c6848"
+    accent_peak = "#d46a5a" if is_dark else "#c25747"
+    dot_land_color = accent_gold
+    dot_grid_color = "#3a3428" if is_dark else "#d6cbb6"
+    sphere_bg = "#050507" if is_dark else "#f3f1ec"
+    badge_bg = "#121215" if is_dark else "#f3f1ec"
+    badge_border = "#ffffff" if is_dark else "#d6d1c4"
+    badge_border_op = "0.12" if is_dark else "1"
 
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="100%" height="100%">
   <defs>
     <pattern id="grid_{'dark' if is_dark else 'light'}" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="{grid_color}" stroke-width="0.75" stroke-opacity="0.6"/>
-      <circle cx="32" cy="32" r="1" fill="{grid_color}" fill-opacity="0.8"/>
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="{grid_color}" stroke-width="0.75" stroke-opacity="{grid_op}"/>
+      <circle cx="32" cy="32" r="1" fill="{grid_color}" fill-opacity="{grid_dot_op}"/>
     </pattern>
     <clipPath id="banner_clip_{'dark' if is_dark else 'light'}">
       <rect width="958" height="318" x="1" y="1" rx="14"/>
@@ -701,14 +706,14 @@ def generate_hero_banner(is_dark=True):
       <circle cx="{cx_globe}" cy="{cy_globe}" r="{r_globe}"/>
     </clipPath>
     <radialGradient id="globe_glow_{'dark' if is_dark else 'light'}" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{accent_blue}" stop-opacity="{'0.35' if is_dark else '0.22'}"/>
-      <stop offset="65%" stop-color="{accent_blue}" stop-opacity="0.08"/>
-      <stop offset="100%" stop-color="{accent_blue}" stop-opacity="0"/>
+      <stop offset="0%" stop-color="{accent_gold}" stop-opacity="{'0.22' if is_dark else '0.18'}"/>
+      <stop offset="65%" stop-color="{accent_gold}" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="{accent_gold}" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="sphere_shading_{'dark' if is_dark else 'light'}" cx="35%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="{'#1E293B' if is_dark else '#FFFFFF'}" stop-opacity="0.0"/>
-      <stop offset="60%" stop-color="{'#000000' if is_dark else '#CBD5E1'}" stop-opacity="{'0.35' if is_dark else '0.12'}"/>
-      <stop offset="100%" stop-color="{'#000000' if is_dark else '#94A3B8'}" stop-opacity="{'0.85' if is_dark else '0.38'}"/>
+      <stop offset="0%" stop-color="{'#16161a' if is_dark else '#ffffff'}" stop-opacity="0.0"/>
+      <stop offset="60%" stop-color="{'#000000' if is_dark else '#dcd8ce'}" stop-opacity="{'0.42' if is_dark else '0.14'}"/>
+      <stop offset="100%" stop-color="{'#000000' if is_dark else '#a8a69e'}" stop-opacity="{'0.90' if is_dark else '0.35'}"/>
     </radialGradient>
   </defs>
 
@@ -718,13 +723,13 @@ def generate_hero_banner(is_dark=True):
 
     <!-- Corner Overflow Rotating 3D Dotted World Globe (Bigger: r=175 at cx=875, cy=130) -->
     <circle cx="{cx_globe}" cy="{cy_globe}" r="{r_globe + 45}" fill="url(#globe_glow_{'dark' if is_dark else 'light'})"/>
-    <ellipse cx="{cx_globe}" cy="{cy_globe}" rx="{r_globe + 40}" ry="50" fill="none" stroke="{accent_blue}" stroke-width="1.2" stroke-opacity="0.35" stroke-dasharray="5 7" transform="rotate(-20 {cx_globe} {cy_globe})"/>
-    <circle cx="{cx_globe}" cy="{cy_globe}" r="{r_globe + 6}" fill="none" stroke="{accent_blue}" stroke-width="1.5" stroke-opacity="0.25"/>
-    <circle cx="{cx_globe}" cy="{cy_globe}" r="{r_globe}" fill="{sphere_bg}" stroke="{accent_blue}" stroke-width="1.8" stroke-opacity="0.85"/>
+    <ellipse cx="{cx_globe}" cy="{cy_globe}" rx="{r_globe + 40}" ry="50" fill="none" stroke="{accent_gold}" stroke-width="1.2" stroke-opacity="0.28" stroke-dasharray="5 7" transform="rotate(-20 {cx_globe} {cy_globe})"/>
+    <circle cx="{cx_globe}" cy="{cy_globe}" r="{r_globe + 6}" fill="none" stroke="{accent_gold}" stroke-width="1.4" stroke-opacity="0.20"/>
+    <circle cx="{cx_globe}" cy="{cy_globe}" r="{r_globe}" fill="{sphere_bg}" stroke="{accent_gold}" stroke-width="1.6" stroke-opacity="0.65"/>
 
     <g clip-path="url(#globe_mask_{'dark' if is_dark else 'light'})">
       <!-- 1. Rotating 3D Ocean / Spherical Grid Matrix -->
-      <path fill="{dot_grid_color}" fill-opacity="0.45" d="{d_grid_keyframes[0]}">
+      <path fill="{dot_grid_color}" fill-opacity="0.55" d="{d_grid_keyframes[0]}">
         <animate attributeName="d" dur="12s" repeatCount="indefinite" values="{all_grid_d}"/>
       </path>
 
@@ -736,21 +741,21 @@ def generate_hero_banner(is_dark=True):
       <!-- 3. Spherical 3D Shading for volumetric realism -->
       <circle cx="{cx_globe}" cy="{cy_globe}" r="{r_globe}" fill="url(#sphere_shading_{'dark' if is_dark else 'light'})"/>
 
-      <!-- 4. Vibrant Red Beacon (Vietnam) - Pulsing Radar Ring & Location Marker in 3D -->
+      <!-- 4. Muted Terracotta Beacon (Vietnam) - Pulsing Radar Ring & Location Marker in 3D -->
       <g>
-        <circle cx="{vn_cx_kf[0]}" cy="{vn_cy_kf[0]}" r="4.5" fill="{accent_red}">
+        <circle cx="{vn_cx_kf[0]}" cy="{vn_cy_kf[0]}" r="4.5" fill="{accent_peak}">
           <animate attributeName="cx" dur="12s" repeatCount="indefinite" values="{all_vn_cx}"/>
           <animate attributeName="cy" dur="12s" repeatCount="indefinite" values="{all_vn_cy}"/>
           <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="{all_vn_op}"/>
         </circle>
-        <circle cx="{vn_cx_kf[0]}" cy="{vn_cy_kf[0]}" r="9" fill="none" stroke="{accent_red}" stroke-width="1.6">
+        <circle cx="{vn_cx_kf[0]}" cy="{vn_cy_kf[0]}" r="9" fill="none" stroke="{accent_peak}" stroke-width="1.6">
           <animate attributeName="cx" dur="12s" repeatCount="indefinite" values="{all_vn_cx}"/>
           <animate attributeName="cy" dur="12s" repeatCount="indefinite" values="{all_vn_cy}"/>
           <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="{all_vn_op}"/>
           <animate attributeName="r" values="4.5;16;4.5" dur="1.6s" repeatCount="indefinite"/>
           <animate attributeName="stroke-opacity" values="1;0;1" dur="1.6s" repeatCount="indefinite"/>
         </circle>
-        <text x="{float(vn_cx_kf[0]) + 11:.1f}" y="{float(vn_cy_kf[0]) - 5:.1f}" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" font-weight="700" fill="{accent_red}" letter-spacing="0.5">VN
+        <text x="{float(vn_cx_kf[0]) + 11:.1f}" y="{float(vn_cy_kf[0]) - 5:.1f}" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" font-weight="700" fill="{accent_peak}" letter-spacing="0.5">VN
           <animate attributeName="x" dur="12s" repeatCount="indefinite" values="{all_vn_tx}"/>
           <animate attributeName="y" dur="12s" repeatCount="indefinite" values="{all_vn_ty}"/>
           <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="{all_vn_op}"/>
@@ -758,26 +763,26 @@ def generate_hero_banner(is_dark=True):
       </g>
     </g>
 
-    <text x="{cx_globe}" y="292" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="{accent_blue}" letter-spacing="1">10.82°N, 106.63°E • VN</text>
+    <text x="{cx_globe}" y="292" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="{accent_gold}" letter-spacing="1">10.82°N, 106.63°E • VN</text>
   </g>
 
-  <rect width="958" height="318" x="1" y="1" rx="14" fill="none" stroke="{border_color}" stroke-width="1.5"/>
+  <rect width="958" height="318" x="1" y="1" rx="14" fill="none" stroke="{border_color}" stroke-opacity="{border_op}" stroke-width="1.2"/>
 
   <!-- Top System Bar -->
   <g transform="translate(36, 36)">
-    <circle cx="4" cy="4" r="4.5" fill="{accent_emerald}"/>
-    <circle cx="4" cy="4" r="9" fill="none" stroke="{accent_emerald}" stroke-width="1" stroke-opacity="0.4">
+    <circle cx="4" cy="4" r="4.5" fill="{accent_gold}"/>
+    <circle cx="4" cy="4" r="9" fill="none" stroke="{accent_gold}" stroke-width="1" stroke-opacity="0.4">
       <animate attributeName="r" values="4.5;10;4.5" dur="3s" repeatCount="indefinite"/>
       <animate attributeName="stroke-opacity" values="0.6;0.1;0.6" dur="3s" repeatCount="indefinite"/>
     </circle>
-    <text x="24" y="8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'JetBrains Mono', monospace" font-size="11" font-weight="600" fill="{accent_emerald}" letter-spacing="1.5">SYSTEM ACTIVE // ARCHITECTURE &#8226; SYSTEMS &#8226; AI</text>
+    <text x="24" y="8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'JetBrains Mono', monospace" font-size="11" font-weight="600" fill="{accent_gold}" letter-spacing="1.5">SYSTEM ACTIVE // ARCHITECTURE &#8226; SYSTEMS &#8226; AI</text>
   </g>
 
-  <line x1="36" y1="58" x2="660" y2="58" stroke="{border_color}" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="36" y1="58" x2="660" y2="58" stroke="{border_color}" stroke-opacity="{divider_op}" stroke-width="1" stroke-dasharray="4 4"/>
 
   <!-- Left Main Brand (max-width safe for all screen sizes) -->
   <g transform="translate(36, 118)">
-    <text x="0" y="-8" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" font-weight="500" fill="{accent_blue}" letter-spacing="0.5">&gt; whoami --portfolio</text>
+    <text x="0" y="-8" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" font-weight="500" fill="{accent_gold}" letter-spacing="0.5">&gt; whoami --portfolio</text>
     <text x="0" y="44" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="46" font-weight="800" fill="{text_primary}" letter-spacing="-1">mudoker</text>
     <text x="220" y="44" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="20" font-weight="400" fill="{text_muted}">/</text>
     <text x="238" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="20" font-weight="500" fill="{text_secondary}">software &amp; systems engineer</text>
@@ -789,20 +794,20 @@ def generate_hero_banner(is_dark=True):
 
   <!-- Bottom Fast Tags Bar (Responsive Spacing) -->
   <g transform="translate(36, 268)">
-    <rect x="0" y="0" width="120" height="28" rx="6" fill="{badge_bg}" stroke="{badge_border}" stroke-width="1"/>
-    <circle cx="14" cy="14" r="3" fill="{accent_blue}"/>
+    <rect x="0" y="0" width="120" height="28" rx="6" fill="{badge_bg}" stroke="{badge_border}" stroke-opacity="{badge_border_op}" stroke-width="1"/>
+    <circle cx="14" cy="14" r="3" fill="{accent_gold}"/>
     <text x="26" y="18" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="600" fill="{text_primary}">GO &amp; TUI</text>
 
-    <rect x="132" y="0" width="160" height="28" rx="6" fill="{badge_bg}" stroke="{badge_border}" stroke-width="1"/>
-    <circle cx="146" cy="14" r="3" fill="{accent_emerald}"/>
+    <rect x="132" y="0" width="160" height="28" rx="6" fill="{badge_bg}" stroke="{badge_border}" stroke-opacity="{badge_border_op}" stroke-width="1"/>
+    <circle cx="146" cy="14" r="3" fill="{accent_stone}"/>
     <text x="158" y="18" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="600" fill="{text_primary}">BACKEND SYSTEMS</text>
 
-    <rect x="304" y="0" width="154" height="28" rx="6" fill="{badge_bg}" stroke="{badge_border}" stroke-width="1"/>
-    <circle cx="318" cy="14" r="3" fill="#A78BFA"/>
+    <rect x="304" y="0" width="154" height="28" rx="6" fill="{badge_bg}" stroke="{badge_border}" stroke-opacity="{badge_border_op}" stroke-width="1"/>
+    <circle cx="318" cy="14" r="3" fill="{accent_bronze}"/>
     <text x="330" y="18" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="600" fill="{text_primary}">APPLIED AI LIVE</text>
 
-    <rect x="470" y="0" width="134" height="28" rx="6" fill="{badge_bg}" stroke="{badge_border}" stroke-width="1"/>
-    <circle cx="484" cy="14" r="3" fill="#FBBF24"/>
+    <rect x="470" y="0" width="134" height="28" rx="6" fill="{badge_bg}" stroke="{badge_border}" stroke-opacity="{badge_border_op}" stroke-width="1"/>
+    <circle cx="484" cy="14" r="3" fill="{accent_peak}"/>
     <text x="496" y="18" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="600" fill="{text_primary}">LINUX KERNEL</text>
   </g>
 </svg>'''
@@ -815,20 +820,27 @@ def generate_hero_banner(is_dark=True):
 # =========================================================================
 
 def generate_overview_activity(metrics, is_dark=True):
-    bg_color = "#0B0F17" if is_dark else "#F8FAFC"
-    border_color = "#1E293B" if is_dark else "#E2E8F0"
-    card_bg = "#111827" if is_dark else "#FFFFFF"
-    card_border = "#1F2937" if is_dark else "#E5E7EB"
-    tile_bg = "rgba(30, 41, 59, 0.45)" if is_dark else "rgba(241, 245, 249, 0.85)"
-    grid_color = "#1E293B" if is_dark else "#E2E8F0"
-    text_primary = "#F1F5F9" if is_dark else "#0F172A"
-    text_secondary = "#94A3B8" if is_dark else "#475569"
-    text_muted = "#64748B" if is_dark else "#94A3B8"
-    accent_blue = "#38BDF8" if is_dark else "#0284C7"
-    accent_emerald = "#34D399" if is_dark else "#059669"
-    accent_purple = "#A78BFA" if is_dark else "#7C3AED"
-    pill_bg = "rgba(30, 41, 59, 0.6)" if is_dark else "rgba(241, 245, 249, 0.8)"
-    pill_border = "#334155" if is_dark else "#CBD5E1"
+    bg_color = "#000000" if is_dark else "#faf9f6"
+    outer_border = "#ffffff" if is_dark else "#dcd8ce"
+    outer_border_op = "0.14" if is_dark else "1"
+    card_bg = "#08080a" if is_dark else "#ffffff"
+    card_border = "#ffffff" if is_dark else "#e6e2d8"
+    card_border_op = "0.085" if is_dark else "1"
+    tile_bg = "#111114" if is_dark else "#f3f1ec"
+    grid_color = "#ffffff" if is_dark else "#e8e5dc"
+    grid_op = "0.08" if is_dark else "1"
+    track_fill = "#16161a" if is_dark else "#e8e5dc"
+    text_primary = "#f5f4f0" if is_dark else "#141413"
+    text_secondary = "#a8a69e" if is_dark else "#57554f"
+    text_muted = "#84837e"
+    accent_gold = "#d8c39e" if is_dark else "#9a7e4f"
+    accent_stone = "#a8a69e" if is_dark else "#6e6d68"
+    accent_bronze = "#8c7a5b" if is_dark else "#7c6848"
+    accent_slate = "#6e6d68" if is_dark else "#a8a69e"
+    accent_peak = "#d46a5a" if is_dark else "#c25747"
+    pill_bg = "#121215" if is_dark else "#f3f1ec"
+    pill_border = "#ffffff" if is_dark else "#d6d1c4"
+    pill_border_op = "0.12" if is_dark else "1"
 
     act = metrics['overview']['activity']
     current_streak = act['current_streak']
@@ -852,12 +864,12 @@ def generate_overview_activity(metrics, is_dark=True):
     session_tiers = act['session_tiers']
 
     # Streak Ring Math
-    ring_cx, ring_cy, ring_r = 78, 104, 36
+    ring_cx, ring_cy, ring_r = 76, 112, 37
     circumference = 2 * math.pi * ring_r
     progress = min(1.0, current_streak / max(longest_streak, 1)) if current_streak > 0 else 0.0
     dashoffset = circumference * (1.0 - progress)
 
-    streak_dot_color = accent_emerald if current_streak > 0 else text_muted
+    streak_dot_color = accent_gold if current_streak > 0 else text_muted
     if current_streak == 0:
         streak_pill_text = "IDLE TODAY"
     elif current_streak >= longest_streak and longest_streak > 0:
@@ -868,14 +880,14 @@ def generate_overview_activity(metrics, is_dark=True):
     streak_arc_svg = ""
     if current_streak > 0:
         streak_arc_svg = (
-            f'<circle cx="{ring_cx}" cy="{ring_cy}" r="{ring_r}" fill="none" stroke="{accent_emerald}" '
+            f'<circle cx="{ring_cx}" cy="{ring_cy}" r="{ring_r}" fill="none" stroke="{accent_gold}" '
             f'stroke-width="6" stroke-linecap="round" '
             f'stroke-dasharray="{circumference:.2f}" stroke-dashoffset="{dashoffset:.2f}" '
             f'transform="rotate(-90 {ring_cx} {ring_cy})"/>'
         )
 
-    # 7-Axis Heptagonal Weekly Rhythm Radar Chart (distinct from GitHub heatmap, Line, Pie, and Bar)
-    rcx, rcy, r_max, r_lbl = 92, 104, 38, 53
+    # 7-Axis Heptagonal Weekly Rhythm Radar Chart (Champagne Gold + Terracotta Peak)
+    rcx, rcy, r_max, r_lbl = 90, 114, 37, 52
     radar_rings_svg = ""
     for frac in (0.33, 0.66, 1.0):
         pts = []
@@ -884,7 +896,7 @@ def generate_overview_activity(metrics, is_dark=True):
             px = rcx + r_max * frac * math.cos(theta)
             py = rcy + r_max * frac * math.sin(theta)
             pts.append(f"{px:.1f},{py:.1f}")
-        radar_rings_svg += f'<polygon points="{" ".join(pts)}" fill="none" stroke="{grid_color}" stroke-width="0.9"/>\n'
+        radar_rings_svg += f'<polygon points="{" ".join(pts)}" fill="none" stroke="{grid_color}" stroke-opacity="{grid_op}" stroke-width="0.9"/>\n'
 
     radar_spokes_svg = ""
     radar_labels_svg = ""
@@ -894,7 +906,7 @@ def generate_overview_activity(metrics, is_dark=True):
         theta = -math.pi / 2 + i * (2 * math.pi / 7)
         ox = rcx + r_max * math.cos(theta)
         oy = rcy + r_max * math.sin(theta)
-        radar_spokes_svg += f'<line x1="{rcx}" y1="{rcy}" x2="{ox:.1f}" y2="{oy:.1f}" stroke="{grid_color}" stroke-width="0.8"/>\n'
+        radar_spokes_svg += f'<line x1="{rcx}" y1="{rcy}" x2="{ox:.1f}" y2="{oy:.1f}" stroke="{grid_color}" stroke-opacity="{grid_op}" stroke-width="0.8"/>\n'
 
         ratio = max(0.08, w['count'] / max_w_count)
         dx = rcx + r_max * ratio * math.cos(theta)
@@ -902,125 +914,121 @@ def generate_overview_activity(metrics, is_dark=True):
         data_pts.append(f"{dx:.1f},{dy:.1f}")
 
         if w['is_peak']:
-            radar_dots_svg += f'<circle cx="{dx:.1f}" cy="{dy:.1f}" r="6" fill="none" stroke="{accent_blue}" stroke-width="1.1" stroke-opacity="0.65"/>\n'
-            radar_dots_svg += f'<circle cx="{dx:.1f}" cy="{dy:.1f}" r="3.5" fill="{accent_blue}"/>\n'
+            radar_dots_svg += f'<circle cx="{dx:.1f}" cy="{dy:.1f}" r="6" fill="none" stroke="{accent_peak}" stroke-width="1.1" stroke-opacity="0.7"/>\n'
+            radar_dots_svg += f'<circle cx="{dx:.1f}" cy="{dy:.1f}" r="3.5" fill="{accent_peak}"/>\n'
         else:
-            radar_dots_svg += f'<circle cx="{dx:.1f}" cy="{dy:.1f}" r="2.5" fill="{accent_emerald}"/>\n'
+            radar_dots_svg += f'<circle cx="{dx:.1f}" cy="{dy:.1f}" r="2.5" fill="{accent_gold}"/>\n'
 
         lx = rcx + r_lbl * math.cos(theta)
-        ly = rcy + r_lbl * math.sin(theta) + 2.5
-        lbl_color = accent_blue if w['is_peak'] else text_secondary
-        radar_labels_svg += f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="middle" font-family="\'JetBrains Mono\', monospace" font-size="7.2" font-weight="700" fill="{lbl_color}">{w["name"]}</text>\n'
+        ly = rcy + r_lbl * math.sin(theta) + 3.0
+        lbl_color = accent_peak if w['is_peak'] else text_secondary
+        radar_labels_svg += f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="middle" font-family="\'JetBrains Mono\', monospace" font-size="8.5" font-weight="700" fill="{lbl_color}">{w["name"]}</text>\n'
 
     radar_poly_svg = (
-        f'<polygon points="{" ".join(data_pts)}" fill="{accent_blue}" '
-        f'fill-opacity="{"0.22" if is_dark else "0.18"}" '
-        f'stroke="{accent_blue}" stroke-width="1.8" stroke-linejoin="round"/>'
+        f'<polygon points="{" ".join(data_pts)}" fill="{accent_gold}" '
+        f'fill-opacity="{"0.18" if is_dark else "0.16"}" '
+        f'stroke="{accent_gold}" stroke-width="1.8" stroke-linejoin="round"/>'
     )
 
-    # Session Depth Horizontal Meters (right sub-column x=184..426)
-    tier_colors = (
-        ['#60A5FA', '#38BDF8', '#34D399', '#A78BFA']
-        if is_dark
-        else ['#3B82F6', '#0284C7', '#059669', '#7C3AED']
-    )
+    # Session Depth Horizontal Meters (4-step progression: Slate -> Bronze -> Champagne -> Terracotta)
+    tier_colors = [accent_slate, accent_bronze, accent_gold, accent_peak]
     tier_rows_svg = ""
-    row_ys = [63, 79, 95, 111]
-    bar_x = 266
-    bar_max_w = 102
+    row_ys = [69, 87, 105, 123]
+    bar_x = 276
+    bar_max_w = 86
     for idx_t, t in enumerate(session_tiers):
         ry = row_ys[idx_t]
         tcol = tier_colors[idx_t]
         fw = (t['pct'] / 100.0) * bar_max_w if t['pct'] > 0 else 0
         tier_rows_svg += f'''
-    <circle cx="187" cy="{ry + 3.25:.2f}" r="2.5" fill="{tcol}"/>
-    <text x="194" y="{ry + 6.1:.1f}" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="8.2" font-weight="600" fill="{text_primary}">{t['name']}</text>
-    <text x="232" y="{ry + 6.0:.1f}" font-family="'JetBrains Mono', monospace" font-size="7" fill="{text_muted}">{t['range']}</text>
-    <rect x="{bar_x}" y="{ry}" width="{bar_max_w}" height="6.5" rx="3" fill="{grid_color}" fill-opacity="0.55"/>
-    {f'<rect x="{bar_x}" y="{ry}" width="{max(3.0, fw):.1f}" height="6.5" rx="3" fill="{tcol}"/>' if fw > 0 else ''}
-    <text x="426" y="{ry + 6.0:.1f}" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="7.6" font-weight="600" fill="{text_secondary}">{t['count']}d &#183; {t['pct']}%</text>'''
+    <circle cx="183" cy="{ry + 3.5:.2f}" r="2.6" fill="{tcol}"/>
+    <text x="191" y="{ry + 6.8:.1f}" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="9.5" font-weight="600" fill="{text_primary}">{t['name']}</text>
+    <text x="236" y="{ry + 6.6:.1f}" font-family="'JetBrains Mono', monospace" font-size="8.2" fill="{text_muted}">{t['range']}</text>
+    <rect x="{bar_x}" y="{ry}" width="{bar_max_w}" height="7" rx="3.5" fill="{track_fill}"/>
+    {f'<rect x="{bar_x}" y="{ry}" width="{max(3.5, fw):.1f}" height="7" rx="3.5" fill="{tcol}"/>' if fw > 0 else ''}
+    <text x="428" y="{ry + 6.6:.1f}" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.8" font-weight="600" fill="{text_secondary}">{t['count']}d &#183; {t['pct']}%</text>'''
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 232" width="100%" height="100%">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 246" width="100%" height="100%">
   <defs>
     <radialGradient id="streak_glow_{'dark' if is_dark else 'light'}" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{accent_emerald}" stop-opacity="{'0.22' if is_dark else '0.14'}"/>
-      <stop offset="100%" stop-color="{accent_emerald}" stop-opacity="0.0"/>
+      <stop offset="0%" stop-color="{accent_gold}" stop-opacity="{'0.18' if is_dark else '0.12'}"/>
+      <stop offset="100%" stop-color="{accent_gold}" stop-opacity="0.0"/>
     </radialGradient>
   </defs>
 
-  <rect width="958" height="230" x="1" y="1" rx="14" fill="{bg_color}" stroke="{border_color}" stroke-width="1.2"/>
+  <rect width="958" height="244" x="1" y="1" rx="14" fill="{bg_color}" stroke="{outer_border}" stroke-opacity="{outer_border_op}" stroke-width="1.2"/>
 
   <!-- Outer Header -->
-  <text x="24" y="25" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="600" fill="{accent_blue}" letter-spacing="1">LIVE ACTIVITY &amp; CONSISTENCY</text>
-  <text x="240" y="25" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="{text_secondary}">// STREAK RECORDS &amp; WEEKLY RHYTHM</text>
+  <text x="24" y="26" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="{accent_gold}" letter-spacing="1">LIVE ACTIVITY &amp; CONSISTENCY</text>
+  <text x="248" y="26" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="{text_muted}">// STREAK RECORDS &amp; WEEKLY RHYTHM</text>
 
-  <circle cx="934" cy="21" r="3.5" fill="{accent_emerald}"/>
-  <text x="924" y="24" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="{accent_emerald}">SYNCED {synced_date}</text>
+  <circle cx="934" cy="22" r="3.5" fill="{accent_gold}"/>
+  <text x="924" y="25.5" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="600" fill="{accent_gold}">SYNCED {synced_date}</text>
 
   <!-- Left Panel: Contribution Streaks & Records -->
-  <g transform="translate(24, 42)">
-    <rect width="450" height="170" rx="8" fill="{card_bg}" stroke="{card_border}" stroke-width="1"/>
+  <g transform="translate(24, 44)">
+    <rect width="450" height="184" rx="8" fill="{card_bg}" stroke="{card_border}" stroke-opacity="{card_border_op}" stroke-width="1"/>
 
-    <text x="18" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12" font-weight="700" fill="{text_primary}">Contribution Streaks &amp; Records</text>
-    <text x="18" y="35" font-family="'JetBrains Mono', monospace" font-size="8" fill="{text_secondary}">ROLLING 12-MONTH MILESTONES // LIVE CALENDAR</text>
+    <text x="18" y="23" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12.5" font-weight="700" fill="{text_primary}">Contribution Streaks &amp; Records</text>
+    <text x="18" y="38" font-family="'JetBrains Mono', monospace" font-size="9" fill="{text_secondary}">ROLLING 12-MONTH MILESTONES // LIVE CALENDAR</text>
 
     <!-- Status Pill (Record Progress — no duplication with ring text) -->
-    <g transform="translate(316, 12)">
-      <rect width="118" height="20" rx="4" fill="{pill_bg}" stroke="{pill_border}" stroke-width="1"/>
-      <circle cx="11" cy="10" r="2.5" fill="{streak_dot_color}"/>
-      <text x="20" y="13.5" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="600" fill="{text_primary}">{streak_pill_text}</text>
+    <g transform="translate(306, 12)">
+      <rect width="128" height="22" rx="4" fill="{pill_bg}" stroke="{pill_border}" stroke-opacity="{pill_border_op}" stroke-width="1"/>
+      <circle cx="11" cy="11" r="2.6" fill="{streak_dot_color}"/>
+      <text x="20" y="14.5" font-family="'JetBrains Mono', monospace" font-size="8.8" font-weight="600" fill="{text_primary}">{streak_pill_text}</text>
     </g>
 
     <!-- Circular Streak Progress Ring -->
-    <circle cx="{ring_cx}" cy="{ring_cy}" r="46" fill="url(#streak_glow_{'dark' if is_dark else 'light'})"/>
-    <circle cx="{ring_cx}" cy="{ring_cy}" r="44" fill="none" stroke="{pill_border}" stroke-width="0.9" stroke-dasharray="3 4" stroke-opacity="0.7"/>
-    <circle cx="{ring_cx}" cy="{ring_cy}" r="{ring_r}" fill="none" stroke="{grid_color}" stroke-width="6" stroke-opacity="{'0.85' if is_dark else '0.95'}"/>
+    <circle cx="{ring_cx}" cy="{ring_cy}" r="47" fill="url(#streak_glow_{'dark' if is_dark else 'light'})"/>
+    <circle cx="{ring_cx}" cy="{ring_cy}" r="45" fill="none" stroke="{pill_border}" stroke-opacity="{pill_border_op}" stroke-width="0.9" stroke-dasharray="3 4"/>
+    <circle cx="{ring_cx}" cy="{ring_cy}" r="{ring_r}" fill="none" stroke="{track_fill}" stroke-width="6"/>
     {streak_arc_svg}
-    <text x="{ring_cx}" y="{ring_cy + 2}" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="20" font-weight="800" fill="{text_primary}">{current_streak}d</text>
-    <text x="{ring_cx}" y="{ring_cy + 15}" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7.5" font-weight="600" fill="{accent_emerald if current_streak > 0 else text_muted}" letter-spacing="0.8">{streak_sub_text}</text>
+    <text x="{ring_cx}" y="{ring_cy + 2}" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="21" font-weight="800" fill="{text_primary}">{current_streak}d</text>
+    <text x="{ring_cx}" y="{ring_cy + 17}" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.8" font-weight="600" fill="{accent_gold if current_streak > 0 else text_muted}" letter-spacing="0.8">{streak_sub_text}</text>
 
     <!-- 2x2 Live Milestone Grid -->
-    <g transform="translate(144, 54)">
-      <rect width="138" height="48" rx="5" fill="{tile_bg}" stroke="{pill_border}" stroke-width="0.9"/>
-      <text x="10" y="14" font-family="'JetBrains Mono', monospace" font-size="7.2" font-weight="600" fill="{text_muted}" letter-spacing="0.4">BEST STREAK</text>
-      <text x="10" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="15" font-weight="800" fill="{accent_blue}">{longest_streak} days</text>
-      <text x="10" y="42.5" font-family="'JetBrains Mono', monospace" font-size="7" fill="{text_secondary}">12-MONTH RECORD</text>
+    <g transform="translate(140, 56)">
+      <rect width="140" height="52" rx="5" fill="{tile_bg}" stroke="{pill_border}" stroke-opacity="{pill_border_op}" stroke-width="0.9"/>
+      <text x="10" y="15" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="600" fill="{text_secondary}" letter-spacing="0.3">BEST STREAK</text>
+      <text x="10" y="33" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="15.5" font-weight="800" fill="{accent_gold}">{longest_streak} days</text>
+      <text x="10" y="46" font-family="'JetBrains Mono', monospace" font-size="8.3" fill="{text_muted}">12-MONTH RECORD</text>
     </g>
 
-    <g transform="translate(294, 54)">
-      <rect width="138" height="48" rx="5" fill="{tile_bg}" stroke="{pill_border}" stroke-width="0.9"/>
-      <text x="10" y="14" font-family="'JetBrains Mono', monospace" font-size="7.2" font-weight="600" fill="{text_muted}" letter-spacing="0.4">ACTIVE DAYS</text>
-      <text x="10" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="15" font-weight="800" fill="{accent_emerald}">{active_days} / {total_days}</text>
-      <text x="10" y="42.5" font-family="'JetBrains Mono', monospace" font-size="7" fill="{text_secondary}">{active_pct}% OF YEAR</text>
+    <g transform="translate(292, 56)">
+      <rect width="140" height="52" rx="5" fill="{tile_bg}" stroke="{pill_border}" stroke-opacity="{pill_border_op}" stroke-width="0.9"/>
+      <text x="10" y="15" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="600" fill="{text_secondary}" letter-spacing="0.3">ACTIVE DAYS</text>
+      <text x="10" y="33" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="15.5" font-weight="800" fill="{text_primary}">{active_days} / {total_days}</text>
+      <text x="10" y="46" font-family="'JetBrains Mono', monospace" font-size="8.3" fill="{text_muted}">{active_pct}% OF YEAR</text>
     </g>
 
-    <g transform="translate(144, 108)">
-      <rect width="138" height="48" rx="5" fill="{tile_bg}" stroke="{pill_border}" stroke-width="0.9"/>
-      <text x="10" y="14" font-family="'JetBrains Mono', monospace" font-size="7.2" font-weight="600" fill="{text_muted}" letter-spacing="0.4">SINGLE-DAY PEAK</text>
-      <text x="10" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="15" font-weight="800" fill="{accent_purple}">{peak_day_count}</text>
-      <text x="10" y="42.5" font-family="'JetBrains Mono', monospace" font-size="7" fill="{text_secondary}">RECORD ON {peak_day_date}</text>
+    <g transform="translate(140, 116)">
+      <rect width="140" height="52" rx="5" fill="{tile_bg}" stroke="{pill_border}" stroke-opacity="{pill_border_op}" stroke-width="0.9"/>
+      <text x="10" y="15" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="600" fill="{text_secondary}" letter-spacing="0.3">SINGLE-DAY PEAK</text>
+      <text x="10" y="33" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="15.5" font-weight="800" fill="{accent_peak}">{peak_day_count}</text>
+      <text x="10" y="46" font-family="'JetBrains Mono', monospace" font-size="8.3" fill="{text_muted}">RECORD ON {peak_day_date}</text>
     </g>
 
-    <g transform="translate(294, 108)">
-      <rect width="138" height="48" rx="5" fill="{tile_bg}" stroke="{pill_border}" stroke-width="0.9"/>
-      <text x="10" y="14" font-family="'JetBrains Mono', monospace" font-size="7.2" font-weight="600" fill="{text_muted}" letter-spacing="0.4">BEST WEEK</text>
-      <text x="10" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="15" font-weight="800" fill="{text_primary}">{best_week_count}</text>
-      <text x="10" y="42.5" font-family="'JetBrains Mono', monospace" font-size="7" fill="{text_secondary}">WEEK OF {best_week_date}</text>
+    <g transform="translate(292, 116)">
+      <rect width="140" height="52" rx="5" fill="{tile_bg}" stroke="{pill_border}" stroke-opacity="{pill_border_op}" stroke-width="0.9"/>
+      <text x="10" y="15" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="600" fill="{text_secondary}" letter-spacing="0.3">BEST WEEK</text>
+      <text x="10" y="33" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="15.5" font-weight="800" fill="{accent_stone}">{best_week_count}</text>
+      <text x="10" y="46" font-family="'JetBrains Mono', monospace" font-size="8.3" fill="{text_muted}">WEEK OF {best_week_date}</text>
     </g>
   </g>
 
   <!-- Right Panel: Weekly Rhythm & Depth (7-Axis Radar + Session Depth Meters) -->
-  <g transform="translate(492, 42)">
-    <rect width="444" height="170" rx="8" fill="{card_bg}" stroke="{card_border}" stroke-width="1"/>
+  <g transform="translate(492, 44)">
+    <rect width="444" height="184" rx="8" fill="{card_bg}" stroke="{card_border}" stroke-opacity="{card_border_op}" stroke-width="1"/>
 
-    <text x="18" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12" font-weight="700" fill="{text_primary}">Weekly Rhythm &amp; Depth</text>
-    <text x="18" y="35" font-family="'JetBrains Mono', monospace" font-size="8" fill="{text_secondary}">7-DAY CODING SIGNATURE // SESSION INTENSITY</text>
+    <text x="18" y="23" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12.5" font-weight="700" fill="{text_primary}">Weekly Rhythm &amp; Depth</text>
+    <text x="18" y="38" font-family="'JetBrains Mono', monospace" font-size="9" fill="{text_secondary}">7-DAY CODING SIGNATURE // SESSION INTENSITY</text>
 
     <!-- Peak Day Pill -->
-    <g transform="translate(302, 12)">
-      <rect width="126" height="20" rx="4" fill="{pill_bg}" stroke="{pill_border}" stroke-width="1"/>
-      <circle cx="12" cy="10" r="2.5" fill="{accent_blue}"/>
-      <text x="21" y="13.5" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="600" fill="{text_primary}">PEAK {peak_w_day} &#183; {peak_w_pct}%</text>
+    <g transform="translate(296, 12)">
+      <rect width="132" height="22" rx="4" fill="{pill_bg}" stroke="{pill_border}" stroke-opacity="{pill_border_op}" stroke-width="1"/>
+      <circle cx="11" cy="11" r="2.6" fill="{accent_peak}"/>
+      <text x="20" y="14.5" font-family="'JetBrains Mono', monospace" font-size="8.8" font-weight="600" fill="{text_primary}">PEAK {peak_w_day} &#183; {peak_w_pct}%</text>
     </g>
 
     <!-- Left Sub-Column: 7-Axis Heptagonal Radar Chart -->
@@ -1031,20 +1039,20 @@ def generate_overview_activity(metrics, is_dark=True):
     {radar_labels_svg}
 
     <!-- Subtle Vertical Separator -->
-    <line x1="168" y1="50" x2="168" y2="156" stroke="{grid_color}" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.7"/>
+    <line x1="168" y1="54" x2="168" y2="172" stroke="{grid_color}" stroke-opacity="{grid_op}" stroke-width="1" stroke-dasharray="3 3"/>
 
     <!-- Right Sub-Column: Session Depth Horizontal Meters -->
-    <text x="184" y="54" font-family="'JetBrains Mono', monospace" font-size="7.2" font-weight="600" fill="{text_muted}" letter-spacing="0.4">SESSION DEPTH</text>
-    <text x="426" y="54" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="7" font-weight="500" fill="{text_muted}">BY ACTIVE DAY</text>
+    <text x="180" y="58" font-family="'JetBrains Mono', monospace" font-size="8.4" font-weight="600" fill="{text_secondary}" letter-spacing="0.3">SESSION DEPTH</text>
+    <text x="428" y="58" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.2" font-weight="500" fill="{text_muted}">BY ACTIVE DAY</text>
     {tier_rows_svg}
 
     <!-- Bottom 2 Symmetric Chips -->
-    <g transform="translate(184, 136)">
-      <rect x="0" y="0" width="117" height="22" rx="4" fill="{pill_bg}" stroke="{pill_border}" stroke-width="1"/>
-      <text x="58.5" y="14.2" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7.5" font-weight="600" fill="{text_secondary}">WEEKDAYS &#183; {weekday_share_pct}%</text>
+    <g transform="translate(180, 148)">
+      <rect x="0" y="0" width="120" height="24" rx="4" fill="{pill_bg}" stroke="{pill_border}" stroke-opacity="{pill_border_op}" stroke-width="1"/>
+      <text x="60" y="15.5" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.6" font-weight="600" fill="{text_secondary}">WEEKDAYS &#183; {weekday_share_pct}%</text>
 
-      <rect x="125" y="0" width="117" height="22" rx="4" fill="{pill_bg}" stroke="{pill_border}" stroke-width="1"/>
-      <text x="183.5" y="14.2" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7.5" font-weight="600" fill="{text_secondary}">ACTIVE WKS &#183; {active_weeks}/{total_weeks}</text>
+      <rect x="128" y="0" width="120" height="24" rx="4" fill="{pill_bg}" stroke="{pill_border}" stroke-opacity="{pill_border_op}" stroke-width="1"/>
+      <text x="188" y="15.5" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.6" font-weight="600" fill="{text_secondary}">ACTIVE WKS &#183; {active_weeks}/{total_weeks}</text>
     </g>
   </g>
 </svg>'''
@@ -1057,18 +1065,25 @@ def generate_overview_activity(metrics, is_dark=True):
 # =========================================================================
 
 def generate_telemetry(metrics, is_dark=True):
-    bg_color = '#0B0F17' if is_dark else '#F8FAFC'
-    border_color = '#1E293B' if is_dark else '#E2E8F0'
-    grid_color = '#1E293B' if is_dark else '#E2E8F0'
-    card_bg = '#111827' if is_dark else '#FFFFFF'
-    card_border = '#1F2937' if is_dark else '#E5E7EB'
-    text_primary = '#F1F5F9' if is_dark else '#0F172A'
-    text_secondary = '#94A3B8' if is_dark else '#475569'
-    text_muted = '#64748B' if is_dark else '#94A3B8'
-    accent_blue = '#38BDF8' if is_dark else '#0284C7'
-    accent_emerald = '#34D399' if is_dark else '#059669'
-    pill_bg = 'rgba(30, 41, 59, 0.6)' if is_dark else 'rgba(241, 245, 249, 0.8)'
-    pill_border = '#334155' if is_dark else '#CBD5E1'
+    bg_color = '#000000' if is_dark else '#faf9f6'
+    outer_border = '#ffffff' if is_dark else '#dcd8ce'
+    outer_border_op = '0.14' if is_dark else '1'
+    grid_color = '#ffffff' if is_dark else '#e8e5dc'
+    grid_op = '0.08' if is_dark else '1'
+    card_bg = '#08080a' if is_dark else '#ffffff'
+    card_border = '#ffffff' if is_dark else '#e6e2d8'
+    card_border_op = '0.085' if is_dark else '1'
+    track_fill = '#121215' if is_dark else '#f3f1ec'
+    text_primary = '#f5f4f0' if is_dark else '#141413'
+    text_secondary = '#a8a69e' if is_dark else '#57554f'
+    text_muted = '#84837e'
+    accent_gold = '#d8c39e' if is_dark else '#9a7e4f'
+    accent_stone = '#a8a69e' if is_dark else '#6e6d68'
+    accent_peak = '#d46a5a' if is_dark else '#c25747'
+    pill_bg = '#121215' if is_dark else '#f3f1ec'
+    pill_border = '#ffffff' if is_dark else '#d6d1c4'
+    pill_border_op = '0.12' if is_dark else '1'
+    zero_stub = '#26262b' if is_dark else '#dcd8ce'
 
     tel = metrics['telemetry']
     months = tel['months']
@@ -1121,7 +1136,7 @@ def generate_telemetry(metrics, is_dark=True):
     grid_lines = ''
     for yt in y_ticks:
         gy = base_y - (yt / scale_max) * plot_h
-        grid_lines += f'<line x1="{plot_x}" y1="{gy:.1f}" x2="{plot_x + plot_w}" y2="{gy:.1f}" stroke="{grid_color}" stroke-width="0.8" stroke-dasharray="3 3"/>\n'
+        grid_lines += f'<line x1="{plot_x}" y1="{gy:.1f}" x2="{plot_x + plot_w}" y2="{gy:.1f}" stroke="{grid_color}" stroke-opacity="{grid_op}" stroke-width="0.8" stroke-dasharray="3 3"/>\n'
         grid_lines += f'<text x="{plot_x - 8}" y="{gy + 3.5:.1f}" text-anchor="end" font-family="\'JetBrains Mono\', monospace" font-size="8.5" fill="{text_muted}">{yt}</text>\n'
 
     x_labels = ''
@@ -1132,12 +1147,17 @@ def generate_telemetry(metrics, is_dark=True):
     dots = ''
     for i, (x, y) in enumerate(coords):
         if i == peak_idx:
-            dots += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="{accent_blue}" stroke="{card_bg}" stroke-width="2"/>\n'
-            dots += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="8" fill="none" stroke="{accent_blue}" stroke-width="1.2" stroke-opacity="0.6"/>\n'
+            dots += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="{accent_peak}" stroke="{card_bg}" stroke-width="2"/>\n'
+            dots += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="8" fill="none" stroke="{accent_peak}" stroke-width="1.2" stroke-opacity="0.65"/>\n'
         else:
-            dots += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.5" fill="{accent_blue}"/>\n'
+            dots += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.5" fill="{accent_gold}"/>\n'
 
-    # 2. Pie Chart (Public + Private Codebases // NO REPO NAMES // BALANCED SWEET-SPOT LAYOUT)
+    # 2. Pie Chart (5-Step Obsidian & Champagne Gold Luxury Series)
+    pie_palette = (
+        ['#d8c39e', '#a8a69e', '#8c7a5b', '#d46a5a', '#6e6d68', '#3a3936']
+        if is_dark
+        else ['#9a7e4f', '#6e6d68', '#7c6848', '#c25747', '#a8a69e', '#c9c5bc']
+    )
     cx_pie = 604
     cy_pie = 134
     r_pie = 38
@@ -1145,9 +1165,9 @@ def generate_telemetry(metrics, is_dark=True):
     pie_paths = ''
     sep_color = card_bg
 
-    for sl in pie_slices:
+    for idx, sl in enumerate(pie_slices):
         pct = sl['pct']
-        color = sl['color']
+        color = pie_palette[idx % len(pie_palette)]
         deg = pct * 3.6
         if deg > 0:
             start_rad = math.radians(current_angle - 90)
@@ -1161,7 +1181,7 @@ def generate_telemetry(metrics, is_dark=True):
             pie_paths += f'<path d="{d}" fill="{color}" stroke="{sep_color}" stroke-width="2"/>\n'
         current_angle += deg
 
-    # 2-column balanced legend: harmonious spacing below subtitle without being too far
+    # 2-column balanced legend with high-contrast percentage labels
     pie_legend = ''
     col1_x = 662
     col2_x = 794
@@ -1170,29 +1190,28 @@ def generate_telemetry(metrics, is_dark=True):
     for idx, sl in enumerate(pie_slices):
         col_x = col1_x if idx < 3 else col2_x
         row_y = y_starts[idx % 3]
-        color = sl['color']
+        color = pie_palette[idx % len(pie_palette)]
+        pct_color = '#e6e4de' if is_dark else '#57554f'
         label = sl['name']
         pct = sl['pct']
         pie_legend += f'''
         <g transform="translate({col_x}, {row_y})">
           <rect x="0" y="0" width="7" height="7" rx="2" fill="{color}"/>
           <text x="13" y="7.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="9.5" font-weight="600" fill="{text_primary}">{label}</text>
-          <text x="115" y="7.5" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700" fill="{color}">{pct}%</text>
+          <text x="115" y="7.5" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700" fill="{pct_color}">{pct}%</text>
         </g>
         '''
 
-    # 3. 14-Day Velocity Cadence Bar Chart (Bounded x=542..936, PERFECT SYMMETRIC MARGINS, ZERO OVERFLOW)
+    # 3. 14-Day Velocity Cadence Bar Chart (Champagne Gold bars, Terracotta peak)
     days_14 = tel['days_14']
     avg_14 = tel['avg_14']
     consistency_14 = tel['consistency_14']
     max_c = max([d['count'] for d in days_14] + [1])
 
-    # Card is x=542, width=394 -> right edge=936
-    # 18px symmetric inner padding: x=560 to 918 -> 358px total
     bar_start_x = 560
-    bar_slot_w = 358.0 / 14.0 # 25.5714px
+    bar_slot_w = 358.0 / 14.0
     bar_w = 14
-    bar_offset = (bar_slot_w - bar_w) / 2 # 5.7857px
+    bar_offset = (bar_slot_w - bar_w) / 2
     base_y = 330
     max_h = 52
 
@@ -1201,10 +1220,10 @@ def generate_telemetry(metrics, is_dark=True):
         bx = bar_start_x + i * bar_slot_w + bar_offset
         bh = (d['count'] / max_c) * max_h if d['count'] > 0 else 3
         by = base_y - bh
-        color = accent_blue if d['is_peak'] else (accent_emerald if d['count'] > 0 else ("#334155" if is_dark else "#CBD5E1"))
-        tcolor = accent_blue if d['is_peak'] else text_primary
+        color = accent_peak if d['is_peak'] else (accent_gold if d['count'] > 0 else zero_stub)
+        tcolor = accent_peak if d['is_peak'] else text_primary
 
-        chart_bars += f'<rect x="{bx:.1f}" y="{base_y - max_h}" width="{bar_w}" height="{max_h}" rx="2.5" fill="{grid_color}" fill-opacity="0.35"/>\n'
+        chart_bars += f'<rect x="{bx:.1f}" y="{base_y - max_h}" width="{bar_w}" height="{max_h}" rx="2.5" fill="{track_fill}"/>\n'
         chart_bars += f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bar_w}" height="{bh:.1f}" rx="2.5" fill="{color}"/>\n'
         if d['count'] > 0:
             chart_bars += f'<text x="{bx + bar_w/2:.1f}" y="{by - 4:.1f}" text-anchor="middle" font-family="\'JetBrains Mono\', monospace" font-size="7.5" font-weight="600" fill="{tcolor}">{d["count"]}</text>\n'
@@ -1213,58 +1232,58 @@ def generate_telemetry(metrics, is_dark=True):
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="100%" height="100%">
   <defs>
     <linearGradient id="line_area_{'dark' if is_dark else 'light'}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="{accent_blue}" stop-opacity="0.3"/>
-      <stop offset="100%" stop-color="{accent_blue}" stop-opacity="0.0"/>
+      <stop offset="0%" stop-color="{accent_gold}" stop-opacity="{'0.24' if is_dark else '0.18'}"/>
+      <stop offset="100%" stop-color="{accent_gold}" stop-opacity="0.0"/>
     </linearGradient>
   </defs>
 
-  <rect width="958" height="378" x="1" y="1" rx="14" fill="{bg_color}" stroke="{border_color}" stroke-width="1.2"/>
+  <rect width="958" height="378" x="1" y="1" rx="14" fill="{bg_color}" stroke="{outer_border}" stroke-opacity="{outer_border_op}" stroke-width="1.2"/>
 
   <!-- Top Header -->
-  <text x="24" y="25" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="600" fill="{accent_blue}" letter-spacing="1">ENGINEERING TELEMETRY &amp; METRICS</text>
-  <text x="285" y="25" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="{text_secondary}">// THROUGHPUT VELOCITY &amp; STACK COMPOSITION</text>
+  <text x="24" y="25" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="600" fill="{accent_gold}" letter-spacing="1">ENGINEERING TELEMETRY &amp; METRICS</text>
+  <text x="285" y="25" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="{text_muted}">// THROUGHPUT VELOCITY &amp; STACK COMPOSITION</text>
 
-  <circle cx="934" cy="21" r="3.5" fill="{accent_emerald}"/>
-  <text x="924" y="24" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="{accent_emerald}">LIVE TELEMETRY</text>
+  <circle cx="934" cy="21" r="3.5" fill="{accent_gold}"/>
+  <text x="924" y="24" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="{accent_gold}">LIVE TELEMETRY</text>
 
   <!-- Left: Line Chart Panel (Bounded x=24..524) -->
-  <rect x="24" y="44" width="500" height="316" rx="8" fill="{card_bg}" stroke="{card_border}" stroke-width="1"/>
+  <rect x="24" y="44" width="500" height="316" rx="8" fill="{card_bg}" stroke="{card_border}" stroke-opacity="{card_border_op}" stroke-width="1"/>
   <text x="42" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="13" font-weight="700" fill="{text_primary}">Commit Velocity &amp; Cadence Trajectory</text>
   <text x="42" y="83" font-family="'JetBrains Mono', monospace" font-size="9" fill="{text_secondary}">12-MONTH ACTIVITY // +{total_annual:,} COMMITS // {peak_val} PEAK</text>
 
-  <!-- Line Chart Badge (Safe inside card bounds: 372 + 108 = 480 < 500) -->
+  <!-- Line Chart Badge -->
   <g transform="translate(372, 54)">
-    <rect width="108" height="22" rx="4" fill="{pill_bg}" stroke="{pill_border}" stroke-width="1"/>
-    <circle cx="12" cy="11" r="3" fill="{accent_blue}"/>
+    <rect width="108" height="22" rx="4" fill="{pill_bg}" stroke="{pill_border}" stroke-opacity="{pill_border_op}" stroke-width="1"/>
+    <circle cx="12" cy="11" r="3" fill="{accent_gold}"/>
     <text x="22" y="14.5" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="600" fill="{text_primary}">{avg_monthly} AVG / MO</text>
   </g>
 
   <!-- Plot Area -->
   {grid_lines}
   <path d="{path_area}" fill="url(#line_area_{'dark' if is_dark else 'light'})"/>
-  <path d="{path_avg}" fill="none" stroke="{accent_emerald}" stroke-width="1.2" stroke-dasharray="4 4" stroke-opacity="0.7"/>
-  <path d="{path_line}" fill="none" stroke="{accent_blue}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="{path_avg}" fill="none" stroke="{accent_stone}" stroke-width="1.2" stroke-dasharray="4 4" stroke-opacity="0.75"/>
+  <path d="{path_line}" fill="none" stroke="{accent_gold}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
   {dots}
   {x_labels}
 
-  <!-- Peak callout badge (Safely clamped inside plot area) -->
+  <!-- Peak callout badge -->
   <g transform="translate({badge_x:.1f}, {badge_y:.1f})">
-    <rect width="76" height="20" rx="4" fill="{bg_color}" stroke="{accent_blue}" stroke-width="1"/>
-    <text x="38" y="13.5" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700" fill="{accent_blue}">{peak_month} PEAK {peak_val}</text>
+    <rect width="76" height="20" rx="4" fill="{bg_color}" stroke="{accent_peak}" stroke-width="1"/>
+    <text x="38" y="13.5" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700" fill="{accent_peak}">{peak_month} PEAK {peak_val}</text>
   </g>
 
   <!-- Legend bottom -->
   <g transform="translate(44, 336)">
-    <line x1="0" y1="6" x2="16" y2="6" stroke="{accent_blue}" stroke-width="2"/>
-    <circle cx="8" cy="6" r="2" fill="{accent_blue}"/>
+    <line x1="0" y1="6" x2="16" y2="6" stroke="{accent_gold}" stroke-width="2"/>
+    <circle cx="8" cy="6" r="2" fill="{accent_gold}"/>
     <text x="22" y="9.5" font-family="'JetBrains Mono', monospace" font-size="8" fill="{text_secondary}">Monthly Volume</text>
 
-    <line x1="130" y1="6" x2="146" y2="6" stroke="{accent_emerald}" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <line x1="130" y1="6" x2="146" y2="6" stroke="{accent_stone}" stroke-width="1.2" stroke-dasharray="3 3"/>
     <text x="152" y="9.5" font-family="'JetBrains Mono', monospace" font-size="8" fill="{text_secondary}">Rolling Average</text>
   </g>
 
-  <!-- Right: Top - Pie Chart Panel (Bounded x=542..936 // Truncated labels with ellipsis) -->
-  <rect x="542" y="44" width="394" height="150" rx="8" fill="{card_bg}" stroke="{card_border}" stroke-width="1"/>
+  <!-- Right: Top - Pie Chart Panel (Bounded x=542..936) -->
+  <rect x="542" y="44" width="394" height="150" rx="8" fill="{card_bg}" stroke="{card_border}" stroke-opacity="{card_border_op}" stroke-width="1"/>
   <text x="558" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12.5" font-weight="700" fill="{text_primary}">Language Composition</text>
   <text x="558" y="80" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="{text_secondary}">PUBLIC &amp; PRIVATE CODEBASES // REALTIME COMPUTED</text>
 
@@ -1272,19 +1291,19 @@ def generate_telemetry(metrics, is_dark=True):
   {pie_paths}
   {pie_legend}
 
-  <!-- Right: Bottom - 14-Day Velocity Cadence Panel (Bounded x=542..936 // SYMMETRIC MARGINS // ZERO OVERFLOW) -->
-  <rect x="542" y="210" width="394" height="150" rx="8" fill="{card_bg}" stroke="{card_border}" stroke-width="1"/>
+  <!-- Right: Bottom - 14-Day Velocity Cadence Panel (Bounded x=542..936) -->
+  <rect x="542" y="210" width="394" height="150" rx="8" fill="{card_bg}" stroke="{card_border}" stroke-opacity="{card_border_op}" stroke-width="1"/>
   <text x="558" y="234" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12.5" font-weight="700" fill="{text_primary}">14-Day Velocity Cadence</text>
   <text x="558" y="248" font-family="'JetBrains Mono', monospace" font-size="9" fill="{text_secondary}">DAILY SPRINT OUTPUT // RECENT VELOCITY</text>
 
-  <!-- Badge (Safe bounds: 772 + 152 = 924 < 936) -->
+  <!-- Badge -->
   <g transform="translate(772, 222)">
-    <rect width="72" height="20" rx="4" fill="{pill_bg}" stroke="{pill_border}" stroke-width="1"/>
-    <circle cx="10" cy="10" r="2.5" fill="{accent_blue}"/>
+    <rect width="72" height="20" rx="4" fill="{pill_bg}" stroke="{pill_border}" stroke-opacity="{pill_border_op}" stroke-width="1"/>
+    <circle cx="10" cy="10" r="2.5" fill="{accent_gold}"/>
     <text x="18" y="13.5" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="600" fill="{text_primary}">{avg_14} / DAY</text>
 
-    <rect x="78" y="0" width="74" height="20" rx="4" fill="{pill_bg}" stroke="{pill_border}" stroke-width="1"/>
-    <circle cx="88" cy="10" r="2.5" fill="{accent_emerald}"/>
+    <rect x="78" y="0" width="74" height="20" rx="4" fill="{pill_bg}" stroke="{pill_border}" stroke-opacity="{pill_border_op}" stroke-width="1"/>
+    <circle cx="88" cy="10" r="2.5" fill="{accent_stone}"/>
     <text x="96" y="13.5" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="600" fill="{text_primary}">{consistency_14}% ACTIVE</text>
   </g>
 
@@ -1304,11 +1323,14 @@ def _build_split_badge_svg(icon_key, label, value, accent_dark, accent_light, le
     h = 34
     rx = 7
     clip_id = f"clip_{icon_key}_{'dark' if is_dark else 'light'}"
-    bg_right = "#111827" if is_dark else "#FFFFFF"
-    bg_left = "#1E293B" if is_dark else "#F1F5F9"
-    border = "#334155" if is_dark else "#CBD5E1"
-    label_color = "#F1F5F9" if is_dark else "#0F172A"
-    value_color = "#94A3B8" if is_dark else "#475569"
+    bg_right = "#08080a" if is_dark else "#ffffff"
+    bg_left = "#121215" if is_dark else "#f3f1ec"
+    border = "#ffffff" if is_dark else "#d6d1c4"
+    border_op = "0.14" if is_dark else "1"
+    divider = "#ffffff" if is_dark else "#e6e2d8"
+    divider_op = "0.10" if is_dark else "1"
+    label_color = "#f5f4f0" if is_dark else "#141413"
+    value_color = "#a8a69e" if is_dark else "#57554f"
     accent = accent_dark if is_dark else accent_light
     inner = ICONS[icon_key]
 
@@ -1321,9 +1343,9 @@ def _build_split_badge_svg(icon_key, label, value, accent_dark, accent_light, le
   <g clip-path="url(#{clip_id})">
     <rect x="0" y="0" width="{left_w}" height="{h}" fill="{bg_left}"/>
     <rect x="{left_w}" y="0" width="{right_w}" height="{h}" fill="{bg_right}"/>
-    <line x1="{left_w}" y1="0" x2="{left_w}" y2="{h}" stroke="{border}" stroke-width="1"/>
+    <line x1="{left_w}" y1="0" x2="{left_w}" y2="{h}" stroke="{divider}" stroke-opacity="{divider_op}" stroke-width="1"/>
   </g>
-  <rect x="0.75" y="0.75" width="{total_w - 1.5}" height="{h - 1.5}" rx="{rx}" fill="none" stroke="{border}" stroke-width="1.2"/>
+  <rect x="0.75" y="0.75" width="{total_w - 1.5}" height="{h - 1.5}" rx="{rx}" fill="none" stroke="{border}" stroke-opacity="{border_op}" stroke-width="1.2"/>
   <g transform="translate(12, 10) scale(0.5833)" fill="none" stroke="{accent}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
     {inner}
   </g>
@@ -1336,14 +1358,15 @@ def _build_split_badge_svg(icon_key, label, value, accent_dark, accent_light, le
 def _build_pill_badge_svg(icon_key, label, accent_dark, accent_light, total_w, is_dark=True):
     h = 30
     rx = 6
-    bg = "#111827" if is_dark else "#FFFFFF"
-    border = "#334155" if is_dark else "#CBD5E1"
-    label_color = "#F1F5F9" if is_dark else "#0F172A"
+    bg = "#08080a" if is_dark else "#ffffff"
+    border = "#ffffff" if is_dark else "#d6d1c4"
+    border_op = "0.14" if is_dark else "1"
+    label_color = "#f5f4f0" if is_dark else "#141413"
     accent = accent_dark if is_dark else accent_light
     inner = ICONS[icon_key]
 
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total_w} {h}" width="{total_w}" height="{h}">
-  <rect x="0.75" y="0.75" width="{total_w - 1.5}" height="{h - 1.5}" rx="{rx}" fill="{bg}" stroke="{border}" stroke-width="1.2"/>
+  <rect x="0.75" y="0.75" width="{total_w - 1.5}" height="{h - 1.5}" rx="{rx}" fill="{bg}" stroke="{border}" stroke-opacity="{border_op}" stroke-width="1.2"/>
   <g transform="translate(12, 8) scale(0.5833)" fill="none" stroke="{accent}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
     {inner}
   </g>
@@ -1357,14 +1380,14 @@ def generate_badges(base_dir):
     os.makedirs(badges_dir, exist_ok=True)
 
     contact_specs = [
-        ("github", "github", "GitHub", "mudoker", "#38BDF8", "#0284C7", 92, 92),
-        ("linkedin", "linkedin", "LinkedIn", "/in/mudoker", "#60A5FA", "#2563EB", 100, 114),
-        ("email", "mail", "Email", "huuquoc7603@gmail.com", "#34D399", "#059669", 82, 186),
+        ("github", "github", "GitHub", "mudoker", "#d8c39e", "#9a7e4f", 92, 92),
+        ("linkedin", "linkedin", "LinkedIn", "/in/mudoker", "#d8c39e", "#9a7e4f", 100, 114),
+        ("email", "mail", "Email", "huuquoc7603@gmail.com", "#d8c39e", "#9a7e4f", 82, 186),
     ]
     pill_specs = [
-        ("github", "github", "GitHub", "#38BDF8", "#0284C7", 94),
-        ("linkedin", "linkedin", "LinkedIn", "#60A5FA", "#2563EB", 102),
-        ("email", "mail", "Email", "#34D399", "#059669", 84),
+        ("github", "github", "GitHub", "#d8c39e", "#9a7e4f", 94),
+        ("linkedin", "linkedin", "LinkedIn", "#d8c39e", "#9a7e4f", 102),
+        ("email", "mail", "Email", "#d8c39e", "#9a7e4f", 84),
     ]
 
     for slug, icon_key, label, value, acc_d, acc_l, lw, rw in contact_specs:
