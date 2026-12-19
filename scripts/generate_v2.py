@@ -370,10 +370,108 @@ def parse_metrics(data):
             'is_peak': (i == peak_w_idx)
         })
 
+    # 6. Live Calendar-Only Activity & Consistency Metrics (100% live under GITHUB_TOKEN, zero overlap with telemetry)
+    idx = len(all_days) - 1
+    if idx >= 0 and all_days[idx]['contributionCount'] == 0:
+        idx -= 1
+    current_streak = 0
+    while idx >= 0 and all_days[idx]['contributionCount'] > 0:
+        current_streak += 1
+        idx -= 1
+
+    longest_streak = 0
+    run = 0
+    for d in all_days:
+        if d['contributionCount'] > 0:
+            run += 1
+            if run > longest_streak:
+                longest_streak = run
+        else:
+            run = 0
+
+    streak_record_pct = min(100, round((current_streak / max(longest_streak, 1)) * 100)) if current_streak > 0 else 0
+
+    total_days = len(all_days)
+    active_days = sum(1 for d in all_days if d['contributionCount'] > 0)
+    active_pct = round((active_days / max(total_days, 1)) * 100)
+
+    peak_day = max(all_days, key=lambda d: d['contributionCount']) if all_days else {'date': '2026-01-01', 'contributionCount': 0}
+    peak_day_count = peak_day['contributionCount']
+    peak_day_date = datetime.strptime(peak_day['date'], '%Y-%m-%d').strftime('%b %d').upper()
+    synced_date = datetime.strptime(all_days[-1]['date'], '%Y-%m-%d').strftime('%b %d, %Y').upper() if all_days else 'N/A'
+
+    best_week_count = 0
+    best_week_date = 'N/A'
+    for w in cal['weeks']:
+        wdays = w.get('contributionDays', [])
+        if not wdays:
+            continue
+        wtot = sum(d['contributionCount'] for d in wdays)
+        if wtot >= best_week_count:
+            best_week_count = wtot
+            best_week_date = datetime.strptime(wdays[0]['date'], '%Y-%m-%d').strftime('%b %d').upper()
+
+    active_weeks = sum(
+        1 for w in cal['weeks']
+        if sum(d['contributionCount'] for d in w.get('contributionDays', [])) > 0
+    )
+    total_weeks = len(cal['weeks'])
+
+    tier_defs = [
+        ('Light', '1-4', lambda c: 1 <= c <= 4),
+        ('Steady', '5-14', lambda c: 5 <= c <= 14),
+        ('Deep', '15-29', lambda c: 15 <= c <= 29),
+        ('Surge', '30+', lambda c: c >= 30),
+    ]
+    tier_counts = [sum(1 for d in all_days if pred(d['contributionCount'])) for _, _, pred in tier_defs]
+    tier_total = sum(tier_counts)
+    if tier_total > 0:
+        exact_pcts = [(c / tier_total) * 100.0 for c in tier_counts]
+        floored = [int(p) for p in exact_pcts]
+        rem = 100 - sum(floored)
+        order_idx = sorted(range(len(exact_pcts)), key=lambda i: (exact_pcts[i] - floored[i], tier_counts[i]), reverse=True)
+        for i in order_idx[:rem]:
+            floored[i] += 1
+        tier_pcts = floored
+    else:
+        tier_pcts = [0, 0, 0, 0]
+
+    session_tiers = [
+        {'name': name, 'range': rng, 'count': cnt, 'pct': pct}
+        for (name, rng, _), cnt, pct in zip(tier_defs, tier_counts, tier_pcts)
+    ]
+
+    weekday_share_pct = round(sum(w['count'] for w in weekday_data[:5]) / total_w * 100)
+    weekend_share_pct = 100 - weekday_share_pct
+    max_w_count = max([w['count'] for w in weekday_data] + [1])
+
+    activity_data = {
+        'total_annual': total_annual,
+        'total_days': total_days,
+        'active_days': active_days,
+        'active_pct': active_pct,
+        'current_streak': current_streak,
+        'longest_streak': longest_streak,
+        'streak_record_pct': streak_record_pct,
+        'peak_day_count': peak_day_count,
+        'peak_day_date': peak_day_date,
+        'best_week_count': best_week_count,
+        'best_week_date': best_week_date,
+        'synced_date': synced_date,
+        'weekday_share_pct': weekday_share_pct,
+        'weekend_share_pct': weekend_share_pct,
+        'weekdays': weekday_data,
+        'max_w_count': max_w_count,
+        'peak_w_day': peak_w_day,
+        'peak_w_pct': peak_w_pct,
+        'active_weeks': active_weeks,
+        'total_weeks': total_weeks,
+        'session_tiers': session_tiers,
+    }
+
     return {
         'overview': {
-            'delivery': delivery_data,
-            'scope': scope_data
+            'activity': activity_data
         },
         'telemetry': {
             'days_14': days_14,
@@ -713,7 +811,7 @@ def generate_hero_banner(is_dark=True):
 
 
 # =========================================================================
-# 2. ACTIVITY & OVERVIEW (PR LIFECYCLE THROUGHPUT & WORK ALLOCATION SCOPE)
+# 2. LIVE ACTIVITY & CONSISTENCY (ZERO DUPLICATION WITH TELEMETRY)
 # =========================================================================
 
 def generate_overview_activity(metrics, is_dark=True):
@@ -721,6 +819,7 @@ def generate_overview_activity(metrics, is_dark=True):
     border_color = "#1E293B" if is_dark else "#E2E8F0"
     card_bg = "#111827" if is_dark else "#FFFFFF"
     card_border = "#1F2937" if is_dark else "#E5E7EB"
+    tile_bg = "rgba(30, 41, 59, 0.45)" if is_dark else "rgba(241, 245, 249, 0.85)"
     grid_color = "#1E293B" if is_dark else "#E2E8F0"
     text_primary = "#F1F5F9" if is_dark else "#0F172A"
     text_secondary = "#94A3B8" if is_dark else "#475569"
@@ -730,170 +829,222 @@ def generate_overview_activity(metrics, is_dark=True):
     accent_purple = "#A78BFA" if is_dark else "#7C3AED"
     pill_bg = "rgba(30, 41, 59, 0.6)" if is_dark else "rgba(241, 245, 249, 0.8)"
     pill_border = "#334155" if is_dark else "#CBD5E1"
-    node_bg = "rgba(15, 23, 42, 0.65)" if is_dark else "rgba(241, 245, 249, 0.9)"
-    node_border = "#334155" if is_dark else "#CBD5E1"
 
-    ov = metrics['overview']
-    scope = ov['scope']
+    act = metrics['overview']['activity']
+    current_streak = act['current_streak']
+    longest_streak = act['longest_streak']
+    streak_record_pct = act['streak_record_pct']
+    active_days = act['active_days']
+    total_days = act['total_days']
+    active_pct = act['active_pct']
+    peak_day_count = act['peak_day_count']
+    peak_day_date = act['peak_day_date']
+    best_week_count = act['best_week_count']
+    best_week_date = act['best_week_date']
+    synced_date = act['synced_date']
+    weekday_share_pct = act['weekday_share_pct']
+    weekdays = act['weekdays']
+    max_w_count = act['max_w_count']
+    peak_w_day = act['peak_w_day']
+    peak_w_pct = act['peak_w_pct']
+    active_weeks = act['active_weeks']
+    total_weeks = act['total_weeks']
+    session_tiers = act['session_tiers']
 
-    # Right: Work Allocation & Engineering Scope (Non-duplicate Metric)
-    total_bar_w = 416
-    w_priv = (scope['pct_priv'] / 100) * total_bar_w
-    w_pub = (scope['pct_pub'] / 100) * total_bar_w
-    w_pr = total_bar_w - w_priv - w_pub
+    # Streak Ring Math
+    ring_cx, ring_cy, ring_r = 78, 104, 36
+    circumference = 2 * math.pi * ring_r
+    progress = min(1.0, current_streak / max(longest_streak, 1)) if current_streak > 0 else 0.0
+    dashoffset = circumference * (1.0 - progress)
 
-    scope_rects = f'''
-    <rect x="0" y="0" width="{w_priv:.1f}" height="10" rx="3" fill="{accent_blue}"/>
-    <rect x="{w_priv + 2:.1f}" y="0" width="{max(0, w_pub - 4):.1f}" height="10" rx="3" fill="{accent_emerald}"/>
-    <rect x="{w_priv + w_pub:.1f}" y="0" width="{max(0, w_pr):.1f}" height="10" rx="3" fill="{accent_purple}"/>
-    '''
+    streak_dot_color = accent_emerald if current_streak > 0 else text_muted
+    if current_streak == 0:
+        streak_pill_text = "IDLE TODAY"
+    elif current_streak >= longest_streak and longest_streak > 0:
+        streak_pill_text = "NEW RECORD"
+    else:
+        streak_pill_text = f"{streak_record_pct}% OF RECORD"
+    streak_sub_text = "STREAK" if current_streak > 0 else "IDLE"
+    streak_arc_svg = ""
+    if current_streak > 0:
+        streak_arc_svg = (
+            f'<circle cx="{ring_cx}" cy="{ring_cy}" r="{ring_r}" fill="none" stroke="{accent_emerald}" '
+            f'stroke-width="6" stroke-linecap="round" '
+            f'stroke-dasharray="{circumference:.2f}" stroke-dashoffset="{dashoffset:.2f}" '
+            f'transform="rotate(-90 {ring_cx} {ring_cy})"/>'
+        )
 
-    scope_labels = f'''
-    <g transform="translate(0, 0)">
-      <circle cx="4" cy="4" r="3.5" fill="{accent_blue}"/>
-      <text x="12" y="7" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10.5" font-weight="600" fill="{text_primary}">Private Systems</text>
-      <text x="12" y="21" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="{text_secondary}">{scope['priv_count']:,} ({scope['pct_priv']}%)</text>
-    </g>
-    <g transform="translate(145, 0)">
-      <circle cx="4" cy="4" r="3.5" fill="{accent_emerald}"/>
-      <text x="12" y="7" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10.5" font-weight="600" fill="{text_primary}">Open Source</text>
-      <text x="12" y="21" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="{text_secondary}">{scope['pub_count']:,} ({scope['pct_pub']}%)</text>
-    </g>
-    <g transform="translate(285, 0)">
-      <circle cx="4" cy="4" r="3.5" fill="{accent_purple}"/>
-      <text x="12" y="7" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10.5" font-weight="600" fill="{text_primary}">Reviews &amp; PRs</text>
-      <text x="12" y="21" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="{text_secondary}">{scope['pr_count']} ({scope['pct_pr']}%)</text>
-    </g>
-    '''
+    # 7-Axis Heptagonal Weekly Rhythm Radar Chart (distinct from GitHub heatmap, Line, Pie, and Bar)
+    rcx, rcy, r_max, r_lbl = 92, 104, 38, 53
+    radar_rings_svg = ""
+    for frac in (0.33, 0.66, 1.0):
+        pts = []
+        for i in range(7):
+            theta = -math.pi / 2 + i * (2 * math.pi / 7)
+            px = rcx + r_max * frac * math.cos(theta)
+            py = rcy + r_max * frac * math.sin(theta)
+            pts.append(f"{px:.1f},{py:.1f}")
+        radar_rings_svg += f'<polygon points="{" ".join(pts)}" fill="none" stroke="{grid_color}" stroke-width="0.9"/>\n'
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 216" width="100%" height="100%">
+    radar_spokes_svg = ""
+    radar_labels_svg = ""
+    data_pts = []
+    radar_dots_svg = ""
+    for i, w in enumerate(weekdays):
+        theta = -math.pi / 2 + i * (2 * math.pi / 7)
+        ox = rcx + r_max * math.cos(theta)
+        oy = rcy + r_max * math.sin(theta)
+        radar_spokes_svg += f'<line x1="{rcx}" y1="{rcy}" x2="{ox:.1f}" y2="{oy:.1f}" stroke="{grid_color}" stroke-width="0.8"/>\n'
+
+        ratio = max(0.08, w['count'] / max_w_count)
+        dx = rcx + r_max * ratio * math.cos(theta)
+        dy = rcy + r_max * ratio * math.sin(theta)
+        data_pts.append(f"{dx:.1f},{dy:.1f}")
+
+        if w['is_peak']:
+            radar_dots_svg += f'<circle cx="{dx:.1f}" cy="{dy:.1f}" r="6" fill="none" stroke="{accent_blue}" stroke-width="1.1" stroke-opacity="0.65"/>\n'
+            radar_dots_svg += f'<circle cx="{dx:.1f}" cy="{dy:.1f}" r="3.5" fill="{accent_blue}"/>\n'
+        else:
+            radar_dots_svg += f'<circle cx="{dx:.1f}" cy="{dy:.1f}" r="2.5" fill="{accent_emerald}"/>\n'
+
+        lx = rcx + r_lbl * math.cos(theta)
+        ly = rcy + r_lbl * math.sin(theta) + 2.5
+        lbl_color = accent_blue if w['is_peak'] else text_secondary
+        radar_labels_svg += f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="middle" font-family="\'JetBrains Mono\', monospace" font-size="7.2" font-weight="700" fill="{lbl_color}">{w["name"]}</text>\n'
+
+    radar_poly_svg = (
+        f'<polygon points="{" ".join(data_pts)}" fill="{accent_blue}" '
+        f'fill-opacity="{"0.22" if is_dark else "0.18"}" '
+        f'stroke="{accent_blue}" stroke-width="1.8" stroke-linejoin="round"/>'
+    )
+
+    # Session Depth Horizontal Meters (right sub-column x=184..426)
+    tier_colors = (
+        ['#60A5FA', '#38BDF8', '#34D399', '#A78BFA']
+        if is_dark
+        else ['#3B82F6', '#0284C7', '#059669', '#7C3AED']
+    )
+    tier_rows_svg = ""
+    row_ys = [63, 79, 95, 111]
+    bar_x = 266
+    bar_max_w = 102
+    for idx_t, t in enumerate(session_tiers):
+        ry = row_ys[idx_t]
+        tcol = tier_colors[idx_t]
+        fw = (t['pct'] / 100.0) * bar_max_w if t['pct'] > 0 else 0
+        tier_rows_svg += f'''
+    <circle cx="187" cy="{ry + 3.25:.2f}" r="2.5" fill="{tcol}"/>
+    <text x="194" y="{ry + 6.1:.1f}" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="8.2" font-weight="600" fill="{text_primary}">{t['name']}</text>
+    <text x="232" y="{ry + 6.0:.1f}" font-family="'JetBrains Mono', monospace" font-size="7" fill="{text_muted}">{t['range']}</text>
+    <rect x="{bar_x}" y="{ry}" width="{bar_max_w}" height="6.5" rx="3" fill="{grid_color}" fill-opacity="0.55"/>
+    {f'<rect x="{bar_x}" y="{ry}" width="{max(3.0, fw):.1f}" height="6.5" rx="3" fill="{tcol}"/>' if fw > 0 else ''}
+    <text x="426" y="{ry + 6.0:.1f}" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="7.6" font-weight="600" fill="{text_secondary}">{t['count']}d &#183; {t['pct']}%</text>'''
+
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 232" width="100%" height="100%">
   <defs>
-    <radialGradient id="lens_glow_{'dark' if is_dark else 'light'}" cx="60%" cy="50%" r="60%">
-      <stop offset="0%" stop-color="{accent_blue}" stop-opacity="{'0.75' if is_dark else '0.45'}"/>
-      <stop offset="45%" stop-color="{accent_blue}" stop-opacity="{'0.3' if is_dark else '0.15'}"/>
-      <stop offset="100%" stop-color="{accent_blue}" stop-opacity="0.0"/>
+    <radialGradient id="streak_glow_{'dark' if is_dark else 'light'}" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="{accent_emerald}" stop-opacity="{'0.22' if is_dark else '0.14'}"/>
+      <stop offset="100%" stop-color="{accent_emerald}" stop-opacity="0.0"/>
     </radialGradient>
-    <clipPath id="lens_clip_{'dark' if is_dark else 'light'}">
-      <circle cx="76" cy="90" r="32"/>
-    </clipPath>
   </defs>
 
-  <rect width="958" height="214" x="1" y="1" rx="14" fill="{bg_color}" stroke="{border_color}" stroke-width="1.2"/>
+  <rect width="958" height="230" x="1" y="1" rx="14" fill="{bg_color}" stroke="{border_color}" stroke-width="1.2"/>
 
-  <!-- Top Title -->
-  <text x="24" y="25" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="600" fill="{accent_blue}" letter-spacing="1">ENGINEERING DOMAINS &amp; SCOPE</text>
-  <text x="250" y="25" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="{text_secondary}">// CORE PRINCIPLES &amp; PRODUCTION ALLOCATION</text>
+  <!-- Outer Header -->
+  <text x="24" y="25" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="600" fill="{accent_blue}" letter-spacing="1">LIVE ACTIVITY &amp; CONSISTENCY</text>
+  <text x="240" y="25" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="{text_secondary}">// STREAK RECORDS &amp; WEEKLY RHYTHM</text>
 
-  <!-- Left: Engineering Principles & Domains (Geometric Synthesis Inspired by Design Reference) -->
+  <circle cx="934" cy="21" r="3.5" fill="{accent_emerald}"/>
+  <text x="924" y="24" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="{accent_emerald}">SYNCED {synced_date}</text>
+
+  <!-- Left Panel: Contribution Streaks & Records -->
   <g transform="translate(24, 42)">
-    <rect width="450" height="152" rx="8" fill="{card_bg}" stroke="{card_border}" stroke-width="1"/>
-    
-    <!-- Header -->
-    <text x="18" y="21" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12" font-weight="700" fill="{text_primary}">Engineering Principles &amp; Domains</text>
-    <text x="18" y="34" font-family="'JetBrains Mono', monospace" font-size="8" fill="{text_secondary}">CONVERGENT ARCHITECTURES // CORE SPECIALIZATIONS</text>
+    <rect width="450" height="170" rx="8" fill="{card_bg}" stroke="{card_border}" stroke-width="1"/>
 
-    <!-- Top-Right Status -->
-    <g transform="translate(304, 12)">
-      <rect width="128" height="18" rx="3.5" fill="{pill_bg}" stroke="{pill_border}" stroke-width="1"/>
-      <circle cx="10" cy="9" r="2.5" fill="{accent_blue}"/>
-      <text x="18" y="12.5" font-family="'JetBrains Mono', monospace" font-size="7.5" font-weight="600" fill="{text_primary}">3 CORE PRINCIPLES</text>
+    <text x="18" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12" font-weight="700" fill="{text_primary}">Contribution Streaks &amp; Records</text>
+    <text x="18" y="35" font-family="'JetBrains Mono', monospace" font-size="8" fill="{text_secondary}">ROLLING 12-MONTH MILESTONES // LIVE CALENDAR</text>
+
+    <!-- Status Pill (Record Progress — no duplication with ring text) -->
+    <g transform="translate(316, 12)">
+      <rect width="118" height="20" rx="4" fill="{pill_bg}" stroke="{pill_border}" stroke-width="1"/>
+      <circle cx="11" cy="10" r="2.5" fill="{streak_dot_color}"/>
+      <text x="20" y="13.5" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="600" fill="{text_primary}">{streak_pill_text}</text>
     </g>
 
-    <!-- LEFT: Geometric Overlapping Lens / Synthesis Geometry (Inspired by Reference) -->
-    <g transform="translate(0, 0)">
-      <!-- Crosshairs & Grid Guideliness -->
-      <line x1="20" y1="90" x2="136" y2="90" stroke="{text_muted}" stroke-width="0.6" stroke-dasharray="3 3" stroke-opacity="0.35"/>
-      <line x1="76" y1="44" x2="76" y2="136" stroke="{text_muted}" stroke-width="0.6" stroke-dasharray="3 3" stroke-opacity="0.35"/>
+    <!-- Circular Streak Progress Ring -->
+    <circle cx="{ring_cx}" cy="{ring_cy}" r="46" fill="url(#streak_glow_{'dark' if is_dark else 'light'})"/>
+    <circle cx="{ring_cx}" cy="{ring_cy}" r="44" fill="none" stroke="{pill_border}" stroke-width="0.9" stroke-dasharray="3 4" stroke-opacity="0.7"/>
+    <circle cx="{ring_cx}" cy="{ring_cy}" r="{ring_r}" fill="none" stroke="{grid_color}" stroke-width="6" stroke-opacity="{'0.85' if is_dark else '0.95'}"/>
+    {streak_arc_svg}
+    <text x="{ring_cx}" y="{ring_cy + 2}" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="20" font-weight="800" fill="{text_primary}">{current_streak}d</text>
+    <text x="{ring_cx}" y="{ring_cy + 15}" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7.5" font-weight="600" fill="{accent_emerald if current_streak > 0 else text_muted}" letter-spacing="0.8">{streak_sub_text}</text>
 
-      <!-- Overlapping Circles (Radius 26) -->
-      <!-- Systems Circle (Top-Left) -->
-      <circle cx="65" cy="78" r="26" fill="none" stroke="{accent_blue}" stroke-width="0.9" stroke-opacity="0.45"/>
-      
-      <!-- Architecture Circle (Top-Right) -->
-      <circle cx="87" cy="78" r="26" fill="none" stroke="{accent_emerald}" stroke-width="0.9" stroke-opacity="0.45"/>
-      
-      <!-- AI Circle (Bottom) with Glowing Lens Fill -->
-      <circle cx="76" cy="100" r="26" fill="none" stroke="{accent_purple}" stroke-width="0.9" stroke-opacity="0.45"/>
-
-      <!-- Ethereal Glowing Lens on Right Half -->
-      <g clip-path="url(#lens_clip_{'dark' if is_dark else 'light'})">
-        <ellipse cx="76" cy="90" rx="22" ry="32" fill="url(#lens_glow_{'dark' if is_dark else 'light'})"/>
-      </g>
-
-      <!-- Center Convergence Core Dot -->
-      <circle cx="76" cy="85" r="3" fill="{text_primary}"/>
-      <circle cx="76" cy="85" r="6" fill="none" stroke="{accent_blue}" stroke-width="0.8" stroke-opacity="0.8"/>
-
-      <!-- Domain Tiny Pips -->
-      <text x="50" y="66" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="6.5" font-weight="600" fill="{accent_blue}">SYS</text>
-      <text x="102" y="66" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="6.5" font-weight="600" fill="{accent_emerald}">ARCH</text>
-      <text x="76" y="130" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="6.5" font-weight="600" fill="{accent_purple}">AI</text>
+    <!-- 2x2 Live Milestone Grid -->
+    <g transform="translate(144, 54)">
+      <rect width="138" height="48" rx="5" fill="{tile_bg}" stroke="{pill_border}" stroke-width="0.9"/>
+      <text x="10" y="14" font-family="'JetBrains Mono', monospace" font-size="7.2" font-weight="600" fill="{text_muted}" letter-spacing="0.4">BEST STREAK</text>
+      <text x="10" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="15" font-weight="800" fill="{accent_blue}">{longest_streak} days</text>
+      <text x="10" y="42.5" font-family="'JetBrains Mono', monospace" font-size="7" fill="{text_secondary}">12-MONTH RECORD</text>
     </g>
 
-    <!-- RIGHT: 3 Domain Cards -->
-    <!-- 01 Systems -->
-    <g transform="translate(144, 44)">
-      <rect width="288" height="28" rx="4" fill="{pill_bg}" stroke="{pill_border}" stroke-width="1"/>
-      <circle cx="12" cy="14" r="3" fill="{accent_blue}"/>
-      <text x="22" y="13" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="9" font-weight="700" fill="{text_primary}">Systems Engineering</text>
-      <text x="22" y="23" font-family="'JetBrains Mono', monospace" font-size="7" fill="{text_secondary}">Linux &#8226; C &#8226; Go &#8226; Performance</text>
-      <text x="278" y="18" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700" fill="{accent_blue}">01</text>
+    <g transform="translate(294, 54)">
+      <rect width="138" height="48" rx="5" fill="{tile_bg}" stroke="{pill_border}" stroke-width="0.9"/>
+      <text x="10" y="14" font-family="'JetBrains Mono', monospace" font-size="7.2" font-weight="600" fill="{text_muted}" letter-spacing="0.4">ACTIVE DAYS</text>
+      <text x="10" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="15" font-weight="800" fill="{accent_emerald}">{active_days} / {total_days}</text>
+      <text x="10" y="42.5" font-family="'JetBrains Mono', monospace" font-size="7" fill="{text_secondary}">{active_pct}% OF YEAR</text>
     </g>
 
-    <!-- 02 Architecture -->
-    <g transform="translate(144, 77)">
-      <rect width="288" height="28" rx="4" fill="{pill_bg}" stroke="{pill_border}" stroke-width="1"/>
-      <circle cx="12" cy="14" r="3" fill="{accent_emerald}"/>
-      <text x="22" y="13" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="9" font-weight="700" fill="{text_primary}">Software Architecture</text>
-      <text x="22" y="23" font-family="'JetBrains Mono', monospace" font-size="7" fill="{text_secondary}">Backend &#8226; Full-Stack &#8226; Distributed Systems</text>
-      <text x="278" y="18" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700" fill="{accent_emerald}">02</text>
+    <g transform="translate(144, 108)">
+      <rect width="138" height="48" rx="5" fill="{tile_bg}" stroke="{pill_border}" stroke-width="0.9"/>
+      <text x="10" y="14" font-family="'JetBrains Mono', monospace" font-size="7.2" font-weight="600" fill="{text_muted}" letter-spacing="0.4">SINGLE-DAY PEAK</text>
+      <text x="10" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="15" font-weight="800" fill="{accent_purple}">{peak_day_count}</text>
+      <text x="10" y="42.5" font-family="'JetBrains Mono', monospace" font-size="7" fill="{text_secondary}">RECORD ON {peak_day_date}</text>
     </g>
 
-    <!-- 03 Applied AI -->
-    <g transform="translate(144, 110)">
-      <rect width="288" height="28" rx="4" fill="{pill_bg}" stroke="{pill_border}" stroke-width="1"/>
-      <circle cx="12" cy="14" r="3" fill="{accent_purple}"/>
-      <text x="22" y="13" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="9" font-weight="700" fill="{text_primary}">Applied Intelligence</text>
-      <text x="22" y="23" font-family="'JetBrains Mono', monospace" font-size="7" fill="{text_secondary}">Multimodal &#8226; Inference &#8226; Machine Learning</text>
-      <text x="278" y="18" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700" fill="{accent_purple}">03</text>
+    <g transform="translate(294, 108)">
+      <rect width="138" height="48" rx="5" fill="{tile_bg}" stroke="{pill_border}" stroke-width="0.9"/>
+      <text x="10" y="14" font-family="'JetBrains Mono', monospace" font-size="7.2" font-weight="600" fill="{text_muted}" letter-spacing="0.4">BEST WEEK</text>
+      <text x="10" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="15" font-weight="800" fill="{text_primary}">{best_week_count}</text>
+      <text x="10" y="42.5" font-family="'JetBrains Mono', monospace" font-size="7" fill="{text_secondary}">WEEK OF {best_week_date}</text>
     </g>
   </g>
 
-  <!-- Right: Work Allocation & Scope (Production vs Open Source) -->
+  <!-- Right Panel: Weekly Rhythm & Depth (7-Axis Radar + Session Depth Meters) -->
   <g transform="translate(492, 42)">
-    <rect width="444" height="152" rx="8" fill="{card_bg}" stroke="{card_border}" stroke-width="1"/>
-    
-    <text x="18" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12" font-weight="700" fill="{text_primary}">Work Allocation &amp; Scope</text>
-    <text x="18" y="36" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="{text_secondary}">PRODUCTION ARCHITECTURE VS OPEN SOURCE RATIO</text>
+    <rect width="444" height="170" rx="8" fill="{card_bg}" stroke="{card_border}" stroke-width="1"/>
 
-    <!-- Badges -->
-    <g transform="translate(268, 12)">
-      <rect width="160" height="20" rx="4" fill="{pill_bg}" stroke="{pill_border}" stroke-width="1"/>
-      <circle cx="10" cy="10" r="2.5" fill="{accent_blue}"/>
-      <text x="18" y="13.5" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="600" fill="{text_primary}">{scope['total_repos']} REPOS // {scope['pct_priv_repos']}% PRIV</text>
+    <text x="18" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12" font-weight="700" fill="{text_primary}">Weekly Rhythm &amp; Depth</text>
+    <text x="18" y="35" font-family="'JetBrains Mono', monospace" font-size="8" fill="{text_secondary}">7-DAY CODING SIGNATURE // SESSION INTENSITY</text>
+
+    <!-- Peak Day Pill -->
+    <g transform="translate(302, 12)">
+      <rect width="126" height="20" rx="4" fill="{pill_bg}" stroke="{pill_border}" stroke-width="1"/>
+      <circle cx="12" cy="10" r="2.5" fill="{accent_blue}"/>
+      <text x="21" y="13.5" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="600" fill="{text_primary}">PEAK {peak_w_day} &#183; {peak_w_pct}%</text>
     </g>
 
-    <!-- Stacked Bar -->
-    <g transform="translate(14, 52)">
-      <rect width="{total_bar_w}" height="10" rx="3" fill="{grid_color}" fill-opacity="0.3"/>
-      {scope_rects}
-    </g>
+    <!-- Left Sub-Column: 7-Axis Heptagonal Radar Chart -->
+    {radar_rings_svg}
+    {radar_spokes_svg}
+    {radar_poly_svg}
+    {radar_dots_svg}
+    {radar_labels_svg}
 
-    <!-- Scope Labels -->
-    <g transform="translate(14, 76)">
-      {scope_labels}
-    </g>
+    <!-- Subtle Vertical Separator -->
+    <line x1="168" y1="50" x2="168" y2="156" stroke="{grid_color}" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.7"/>
 
-    <!-- Engineering Chips with Safe Clamped Bounds -->
-    <g transform="translate(14, 116)">
-      <rect x="0" y="0" width="136" height="22" rx="4" fill="{pill_bg}" stroke="{pill_border}" stroke-width="1"/>
-      <text x="68" y="14" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="600" fill="{text_secondary}">{scope['pct_priv']}% PRODUCTION FOCUS</text>
+    <!-- Right Sub-Column: Session Depth Horizontal Meters -->
+    <text x="184" y="54" font-family="'JetBrains Mono', monospace" font-size="7.2" font-weight="600" fill="{text_muted}" letter-spacing="0.4">SESSION DEPTH</text>
+    <text x="426" y="54" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="7" font-weight="500" fill="{text_muted}">BY ACTIVE DAY</text>
+    {tier_rows_svg}
 
-      <rect x="144" y="0" width="136" height="22" rx="4" fill="{pill_bg}" stroke="{pill_border}" stroke-width="1"/>
-      <text x="212" y="14" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="600" fill="{text_secondary}">{scope['total_repos']} MONITORED SYSTEMS</text>
+    <!-- Bottom 2 Symmetric Chips -->
+    <g transform="translate(184, 136)">
+      <rect x="0" y="0" width="117" height="22" rx="4" fill="{pill_bg}" stroke="{pill_border}" stroke-width="1"/>
+      <text x="58.5" y="14.2" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7.5" font-weight="600" fill="{text_secondary}">WEEKDAYS &#183; {weekday_share_pct}%</text>
 
-      <rect x="288" y="0" width="128" height="22" rx="4" fill="{pill_bg}" stroke="{pill_border}" stroke-width="1"/>
-      <text x="352" y="14" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="600" fill="{text_secondary}">REALTIME VERIFIED</text>
+      <rect x="125" y="0" width="117" height="22" rx="4" fill="{pill_bg}" stroke="{pill_border}" stroke-width="1"/>
+      <text x="183.5" y="14.2" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7.5" font-weight="600" fill="{text_secondary}">ACTIVE WKS &#183; {active_weeks}/{total_weeks}</text>
     </g>
   </g>
 </svg>'''
