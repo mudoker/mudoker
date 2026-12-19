@@ -13,9 +13,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/mudoker"><img src="https://raw.githubusercontent.com/mudoker/mudoker/main/assets/icons/github.svg" width="16" height="16" align="absmiddle" alt="GitHub" /> GitHub</a> &bull;
-  <a href="https://linkedin.com/in/mudoker"><img src="https://raw.githubusercontent.com/mudoker/mudoker/main/assets/icons/linkedin.svg" width="16" height="16" align="absmiddle" alt="LinkedIn" /> LinkedIn</a> &bull;
-  <a href="mailto:huuquoc7603@gmail.com"><img src="https://raw.githubusercontent.com/mudoker/mudoker/main/assets/icons/mail.svg" width="16" height="16" align="absmiddle" alt="Email" /> Email</a>
+  <a href="https://github.com/mudoker"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mudoker/mudoker/main/assets/badges/pill-github-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/mudoker/mudoker/main/assets/badges/pill-github-light.svg"><img alt="GitHub" src="https://raw.githubusercontent.com/mudoker/mudoker/main/assets/badges/pill-github-dark.svg" height="30"></picture></a>&nbsp;
+  <a href="https://linkedin.com/in/mudoker"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mudoker/mudoker/main/assets/badges/pill-linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/mudoker/mudoker/main/assets/badges/pill-linkedin-light.svg"><img alt="LinkedIn" src="https://raw.githubusercontent.com/mudoker/mudoker/main/assets/badges/pill-linkedin-dark.svg" height="30"></picture></a>&nbsp;
+  <a href="mailto:huuquoc7603@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mudoker/mudoker/main/assets/badges/pill-email-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/mudoker/mudoker/main/assets/badges/pill-email-light.svg"><img alt="Email" src="https://raw.githubusercontent.com/mudoker/mudoker/main/assets/badges/pill-email-dark.svg" height="30"></picture></a>
 </p>
 
 ---
@@ -44,6 +44,8 @@
 
 ## <img src="https://raw.githubusercontent.com/mudoker/mudoker/main/assets/icons/mail.svg" width="20" height="20" align="absmiddle" alt="Contact" /> Contact
 
-<a href="https://github.com/mudoker"><img src="https://raw.githubusercontent.com/mudoker/mudoker/main/assets/icons/github.svg" width="16" height="16" align="absmiddle" alt="GitHub" /> GitHub</a> &bull;
-<a href="https://linkedin.com/in/mudoker"><img src="https://raw.githubusercontent.com/mudoker/mudoker/main/assets/icons/linkedin.svg" width="16" height="16" align="absmiddle" alt="LinkedIn" /> LinkedIn</a> &bull;
-<a href="mailto:huuquoc7603@gmail.com"><img src="https://raw.githubusercontent.com/mudoker/mudoker/main/assets/icons/mail.svg" width="16" height="16" align="absmiddle" alt="Email" /> huuquoc7603@gmail.com</a>
+<p align="left">
+  <a href="https://github.com/mudoker"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mudoker/mudoker/main/assets/badges/contact-github-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/mudoker/mudoker/main/assets/badges/contact-github-light.svg"><img alt="GitHub — mudoker" src="https://raw.githubusercontent.com/mudoker/mudoker/main/assets/badges/contact-github-dark.svg" height="34"></picture></a>&nbsp;
+  <a href="https://linkedin.com/in/mudoker"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mudoker/mudoker/main/assets/badges/contact-linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/mudoker/mudoker/main/assets/badges/contact-linkedin-light.svg"><img alt="LinkedIn — /in/mudoker" src="https://raw.githubusercontent.com/mudoker/mudoker/main/assets/badges/contact-linkedin-dark.svg" height="34"></picture></a>&nbsp;
+  <a href="mailto:huuquoc7603@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mudoker/mudoker/main/assets/badges/contact-email-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/mudoker/mudoker/main/assets/badges/contact-email-light.svg"><img alt="Email — huuquoc7603@gmail.com" src="https://raw.githubusercontent.com/mudoker/mudoker/main/assets/badges/contact-email-dark.svg" height="34"></picture></a>
+</p>
