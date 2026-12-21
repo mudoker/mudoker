@@ -360,6 +360,7 @@ def parse_metrics(data):
     peak_w_idx = w_pcts.index(max(w_pcts))
     peak_w_day = weekday_names[peak_w_idx]
     peak_w_pct = w_pcts[peak_w_idx]
+    today_w_idx = weekday_order.index(all_days[-1]['weekday']) if all_days else -1
 
     weekday_data = []
     for i, name in enumerate(weekday_names):
@@ -367,7 +368,8 @@ def parse_metrics(data):
             'name': name,
             'count': w_counts[i],
             'pct': w_pcts[i],
-            'is_peak': (i == peak_w_idx)
+            'is_peak': (i == peak_w_idx),
+            'is_today': (i == today_w_idx)
         })
 
     # 6. Live Calendar-Only Activity & Consistency Metrics (100% live under GITHUB_TOKEN, zero overlap with telemetry)
@@ -886,8 +888,8 @@ def generate_overview_activity(metrics, is_dark=True):
             f'transform="rotate(-90 {ring_cx} {ring_cy})"/>'
         )
 
-    # 7-Axis Heptagonal Weekly Rhythm Radar Chart (Champagne Gold + Terracotta Peak)
-    rcx, rcy, r_max, r_lbl = 90, 114, 37, 52
+    # 7-Axis Heptagonal Weekly Rhythm Radar Chart (Champagne Gold + Terracotta Peak + Today Ring)
+    rcx, rcy, r_max, r_lbl = 87, 112, 29, 44
     radar_rings_svg = ""
     for frac in (0.33, 0.66, 1.0):
         pts = []
@@ -913,16 +915,23 @@ def generate_overview_activity(metrics, is_dark=True):
         dy = rcy + r_max * ratio * math.sin(theta)
         data_pts.append(f"{dx:.1f},{dy:.1f}")
 
-        if w['is_peak']:
-            radar_dots_svg += f'<circle cx="{dx:.1f}" cy="{dy:.1f}" r="6" fill="none" stroke="{accent_peak}" stroke-width="1.1" stroke-opacity="0.7"/>\n'
-            radar_dots_svg += f'<circle cx="{dx:.1f}" cy="{dy:.1f}" r="3.5" fill="{accent_peak}"/>\n'
+        if w['is_peak'] and w['is_today']:
+            radar_dots_svg += f'<circle cx="{dx:.1f}" cy="{dy:.1f}" r="5.6" fill="none" stroke="{text_primary}" stroke-width="1.4"/>\n'
+            radar_dots_svg += f'<circle cx="{dx:.1f}" cy="{dy:.1f}" r="3.2" fill="{accent_peak}"/>\n'
+        elif w['is_peak']:
+            radar_dots_svg += f'<circle cx="{dx:.1f}" cy="{dy:.1f}" r="5.5" fill="none" stroke="{accent_peak}" stroke-width="1.1" stroke-opacity="0.7"/>\n'
+            radar_dots_svg += f'<circle cx="{dx:.1f}" cy="{dy:.1f}" r="3.2" fill="{accent_peak}"/>\n'
+        elif w['is_today']:
+            radar_dots_svg += f'<circle cx="{dx:.1f}" cy="{dy:.1f}" r="3.2" fill="{card_bg}" stroke="{text_primary}" stroke-width="1.5"/>\n'
         else:
-            radar_dots_svg += f'<circle cx="{dx:.1f}" cy="{dy:.1f}" r="2.5" fill="{accent_gold}"/>\n'
+            radar_dots_svg += f'<circle cx="{dx:.1f}" cy="{dy:.1f}" r="2.4" fill="{accent_gold}"/>\n'
 
         lx = rcx + r_lbl * math.cos(theta)
         ly = rcy + r_lbl * math.sin(theta) + 3.0
-        lbl_color = accent_peak if w['is_peak'] else text_secondary
-        radar_labels_svg += f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="middle" font-family="\'JetBrains Mono\', monospace" font-size="8.5" font-weight="700" fill="{lbl_color}">{w["name"]}</text>\n'
+        lbl_color = accent_peak if w['is_peak'] else (text_primary if w['is_today'] else text_secondary)
+        radar_labels_svg += f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="middle" font-family="\'JetBrains Mono\', monospace" font-size="8.2" font-weight="700" fill="{lbl_color}">{w["name"]}</text>\n'
+        if w['is_today']:
+            radar_labels_svg += f'<line x1="{lx - 5:.1f}" y1="{ly + 2.5:.1f}" x2="{lx + 5:.1f}" y2="{ly + 2.5:.1f}" stroke="{text_primary}" stroke-width="1.2" stroke-linecap="round"/>\n'
 
     radar_poly_svg = (
         f'<polygon points="{" ".join(data_pts)}" fill="{accent_gold}" '
@@ -1022,21 +1031,27 @@ def generate_overview_activity(metrics, is_dark=True):
     <rect width="444" height="184" rx="8" fill="{card_bg}" stroke="{card_border}" stroke-opacity="{card_border_op}" stroke-width="1"/>
 
     <text x="18" y="23" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12.5" font-weight="700" fill="{text_primary}">Weekly Rhythm &amp; Depth</text>
-    <text x="18" y="38" font-family="'JetBrains Mono', monospace" font-size="9" fill="{text_secondary}">7-DAY CODING SIGNATURE // SESSION INTENSITY</text>
+    <text x="18" y="38" font-family="'JetBrains Mono', monospace" font-size="9" fill="{text_secondary}">12-MONTH WEEKDAY SHARE // SESSION INTENSITY</text>
 
     <!-- Peak Day Pill -->
-    <g transform="translate(296, 12)">
-      <rect width="132" height="22" rx="4" fill="{pill_bg}" stroke="{pill_border}" stroke-opacity="{pill_border_op}" stroke-width="1"/>
+    <g transform="translate(284, 12)">
+      <rect width="144" height="22" rx="4" fill="{pill_bg}" stroke="{pill_border}" stroke-opacity="{pill_border_op}" stroke-width="1"/>
       <circle cx="11" cy="11" r="2.6" fill="{accent_peak}"/>
-      <text x="20" y="14.5" font-family="'JetBrains Mono', monospace" font-size="8.8" font-weight="600" fill="{text_primary}">PEAK {peak_w_day} &#183; {peak_w_pct}%</text>
+      <text x="20" y="14.5" font-family="'JetBrains Mono', monospace" font-size="8.6" font-weight="600" fill="{text_primary}">PEAK DAY &#183; {peak_w_day} {peak_w_pct}%</text>
     </g>
 
     <!-- Left Sub-Column: 7-Axis Heptagonal Radar Chart -->
+    <text x="18" y="58" font-family="'JetBrains Mono', monospace" font-size="8.4" font-weight="600" fill="{text_secondary}" letter-spacing="0.3">BY WEEKDAY</text>
+    <text x="156" y="58" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.2" font-weight="500" fill="{text_muted}">12M SHARE</text>
     {radar_rings_svg}
     {radar_spokes_svg}
     {radar_poly_svg}
     {radar_dots_svg}
     {radar_labels_svg}
+    <circle cx="50" cy="168" r="2.6" fill="{accent_peak}"/>
+    <text x="56" y="170.8" font-family="'JetBrains Mono', monospace" font-size="7.8" font-weight="600" fill="{text_muted}">PEAK</text>
+    <circle cx="96" cy="168" r="2.6" fill="{card_bg}" stroke="{text_primary}" stroke-width="1.4"/>
+    <text x="102" y="170.8" font-family="'JetBrains Mono', monospace" font-size="7.8" font-weight="600" fill="{text_muted}">TODAY</text>
 
     <!-- Subtle Vertical Separator -->
     <line x1="168" y1="54" x2="168" y2="172" stroke="{grid_color}" stroke-opacity="{grid_op}" stroke-width="1" stroke-dasharray="3 3"/>
