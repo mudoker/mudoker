@@ -96,15 +96,15 @@
 <line x1="87" y1="112" x2="58.7" y2="118.5" stroke="#e8e5dc" stroke-opacity="1" stroke-width="0.8"/>
 <line x1="87" y1="112" x2="64.3" y2="93.9" stroke="#e8e5dc" stroke-opacity="1" stroke-width="0.8"/>
 
-    <polygon points="87.0,97.3 101.4,100.5 112.4,117.8 94.8,128.2 75.7,135.4 58.7,118.5 67.4,96.4" fill="#9a7e4f" fill-opacity="0.16" stroke="#9a7e4f" stroke-width="1.8" stroke-linejoin="round"/>
-    <circle cx="87.0" cy="97.3" r="3.2" fill="#ffffff" stroke="#141413" stroke-width="1.5"/>
+    <polygon points="87.0,96.8 101.4,100.5 112.4,117.8 94.8,128.3 75.7,135.5 58.7,118.5 67.3,96.3" fill="#9a7e4f" fill-opacity="0.16" stroke="#9a7e4f" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="87.0" cy="96.8" r="3.2" fill="#ffffff" stroke="#141413" stroke-width="1.5"/>
 <circle cx="101.4" cy="100.5" r="2.4" fill="#9a7e4f"/>
 <circle cx="112.4" cy="117.8" r="2.4" fill="#9a7e4f"/>
-<circle cx="94.8" cy="128.2" r="2.4" fill="#9a7e4f"/>
-<circle cx="75.7" cy="135.4" r="2.4" fill="#9a7e4f"/>
+<circle cx="94.8" cy="128.3" r="2.4" fill="#9a7e4f"/>
+<circle cx="75.7" cy="135.5" r="2.4" fill="#9a7e4f"/>
 <circle cx="58.7" cy="118.5" r="5.5" fill="none" stroke="#c25747" stroke-width="1.1" stroke-opacity="0.7"/>
 <circle cx="58.7" cy="118.5" r="3.2" fill="#c25747"/>
-<circle cx="67.4" cy="96.4" r="2.4" fill="#9a7e4f"/>
+<circle cx="67.3" cy="96.3" r="2.4" fill="#9a7e4f"/>
 
     <text x="87.0" y="71.0" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.2" font-weight="700" fill="#141413">MON</text>
 <line x1="82.0" y1="73.5" x2="92.0" y2="73.5" stroke="#141413" stroke-width="1.2" stroke-linecap="round"/>
@@ -132,13 +132,13 @@
     <text x="236" y="75.6" font-family="'JetBrains Mono', monospace" font-size="8.2" fill="#84837e">1-4</text>
     <rect x="276" y="69" width="86" height="7" rx="3.5" fill="#e8e5dc"/>
     <rect x="276" y="69" width="31.8" height="7" rx="3.5" fill="#a8a69e"/>
-    <text x="428" y="75.6" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.8" font-weight="600" fill="#57554f">73d &#183; 37%</text>
+    <text x="428" y="75.6" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.8" font-weight="600" fill="#57554f">72d &#183; 37%</text>
     <circle cx="183" cy="90.50" r="2.6" fill="#7c6848"/>
     <text x="191" y="93.8" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="9.5" font-weight="600" fill="#141413">Steady</text>
     <text x="236" y="93.6" font-family="'JetBrains Mono', monospace" font-size="8.2" fill="#84837e">5-14</text>
     <rect x="276" y="87" width="86" height="7" rx="3.5" fill="#e8e5dc"/>
     <rect x="276" y="87" width="21.5" height="7" rx="3.5" fill="#7c6848"/>
-    <text x="428" y="93.6" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.8" font-weight="600" fill="#57554f">49d &#183; 25%</text>
+    <text x="428" y="93.6" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.8" font-weight="600" fill="#57554f">50d &#183; 25%</text>
     <circle cx="183" cy="108.50" r="2.6" fill="#9a7e4f"/>
     <text x="191" y="111.8" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="9.5" font-weight="600" fill="#141413">Deep</text>
     <text x="236" y="111.6" font-family="'JetBrains Mono', monospace" font-size="8.2" fill="#84837e">15-29</text>
