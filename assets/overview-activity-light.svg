@@ -13,7 +13,7 @@
   <text x="248" y="26" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#84837e">// STREAK RECORDS &amp; WEEKLY RHYTHM</text>
 
   <circle cx="934" cy="22" r="3.5" fill="#9a7e4f"/>
-  <text x="924" y="25.5" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="600" fill="#9a7e4f">SYNCED DEC 20, 2026</text>
+  <text x="924" y="25.5" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="600" fill="#9a7e4f">SYNCED DEC 21, 2026</text>
 
   <!-- Left Panel: Contribution Streaks & Records -->
   <g transform="translate(24, 44)">
@@ -48,7 +48,7 @@
     <g transform="translate(292, 56)">
       <rect width="140" height="52" rx="5" fill="#f3f1ec" stroke="#d6d1c4" stroke-opacity="1" stroke-width="0.9"/>
       <text x="10" y="15" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="600" fill="#57554f" letter-spacing="0.3">ACTIVE DAYS</text>
-      <text x="10" y="33" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="15.5" font-weight="800" fill="#141413">196 / 365</text>
+      <text x="10" y="33" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="15.5" font-weight="800" fill="#141413">196 / 366</text>
       <text x="10" y="46" font-family="'JetBrains Mono', monospace" font-size="8.3" fill="#84837e">54% OF YEAR</text>
     </g>
 
