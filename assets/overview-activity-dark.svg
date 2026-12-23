@@ -96,10 +96,10 @@
 <line x1="87" y1="112" x2="58.7" y2="118.5" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
 <line x1="87" y1="112" x2="64.3" y2="93.9" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
 
-    <polygon points="87.0,96.8 102.7,99.5 113.3,118.0 94.8,128.3 75.7,135.5 58.7,118.5 67.3,96.3" fill="#d8c39e" fill-opacity="0.18" stroke="#d8c39e" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon points="87.0,96.8 102.7,99.5 114.1,118.2 94.8,128.3 75.7,135.5 58.7,118.5 67.3,96.3" fill="#d8c39e" fill-opacity="0.18" stroke="#d8c39e" stroke-width="1.8" stroke-linejoin="round"/>
     <circle cx="87.0" cy="96.8" r="2.4" fill="#d8c39e"/>
 <circle cx="102.7" cy="99.5" r="2.4" fill="#d8c39e"/>
-<circle cx="113.3" cy="118.0" r="3.2" fill="#08080a" stroke="#f5f4f0" stroke-width="1.5"/>
+<circle cx="114.1" cy="118.2" r="3.2" fill="#08080a" stroke="#f5f4f0" stroke-width="1.5"/>
 <circle cx="94.8" cy="128.3" r="2.4" fill="#d8c39e"/>
 <circle cx="75.7" cy="135.5" r="2.4" fill="#d8c39e"/>
 <circle cx="58.7" cy="118.5" r="5.5" fill="none" stroke="#d46a5a" stroke-width="1.1" stroke-opacity="0.7"/>
@@ -143,14 +143,14 @@
     <text x="191" y="111.8" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="9.5" font-weight="600" fill="#f5f4f0">Deep</text>
     <text x="236" y="111.6" font-family="'JetBrains Mono', monospace" font-size="8.2" fill="#84837e">15-29</text>
     <rect x="276" y="105" width="86" height="7" rx="3.5" fill="#16161a"/>
-    <rect x="276" y="105" width="22.4" height="7" rx="3.5" fill="#d8c39e"/>
-    <text x="428" y="111.6" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.8" font-weight="600" fill="#a8a69e">51d &#183; 26%</text>
+    <rect x="276" y="105" width="21.5" height="7" rx="3.5" fill="#d8c39e"/>
+    <text x="428" y="111.6" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.8" font-weight="600" fill="#a8a69e">50d &#183; 25%</text>
     <circle cx="183" cy="126.50" r="2.6" fill="#d46a5a"/>
     <text x="191" y="129.8" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="9.5" font-weight="600" fill="#f5f4f0">Surge</text>
     <text x="236" y="129.6" font-family="'JetBrains Mono', monospace" font-size="8.2" fill="#84837e">30+</text>
     <rect x="276" y="123" width="86" height="7" rx="3.5" fill="#16161a"/>
-    <rect x="276" y="123" width="11.2" height="7" rx="3.5" fill="#d46a5a"/>
-    <text x="428" y="129.6" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.8" font-weight="600" fill="#a8a69e">26d &#183; 13%</text>
+    <rect x="276" y="123" width="12.0" height="7" rx="3.5" fill="#d46a5a"/>
+    <text x="428" y="129.6" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.8" font-weight="600" fill="#a8a69e">27d &#183; 14%</text>
 
     <!-- Bottom 2 Symmetric Chips -->
     <g transform="translate(180, 148)">
